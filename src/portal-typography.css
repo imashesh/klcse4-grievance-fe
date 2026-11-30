@@ -389,23 +389,69 @@
   .reference-login-brand, .reference-login-form-panel { height: auto; }
 }
 
-/* Readability parity across all role workspaces. */
+/* Final type scale aligned with Attendance and Certifications.
+   Compact UI text follows Certifications; navigation retains the common 16px desktop scale. */
 @media screen {
-  .reference-shell, .reference-home, .reference-login, .reference-workspace-main { font-size:16px; line-height:1.55; }
-  .reference-sidebar-link { font-size:16px; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
-  .reference-workspace-main .stat-card .lbl { font-size:15px; }
-  .reference-workspace-main .btn, .reference-workspace-main .tab, .reference-workspace-main .subtab { font-size:15px; }
-  .reference-workspace-main table th, .reference-workspace-main table td { font-size:14px; line-height:1.5; }
-  .reference-workspace-main .badge, .reference-workspace-main .pill { font-size:13px; }
-  .reference-workspace-main input, .reference-workspace-main select, .reference-workspace-main textarea { font-size:16px; }
-  .reference-shell .modal-card { font-size:16px; line-height:1.55; }
-  .reference-shell .modal-card input, .reference-shell .modal-card select, .reference-shell .modal-card textarea { font-size:16px; }
+  .reference-shell, .reference-home, .reference-login, .reference-workspace-main { font-size:14px; line-height:1.5; }
+  .reference-home-brand strong, .reference-home-university strong { font-size:15px; }
+  .reference-home-brand span, .reference-home-university span, .reference-home-kicker, .reference-login-kicker,
+  .reference-home-eyebrow, .reference-login-eyebrow, .reference-home-panel-footer, .reference-login-brand-foot,
+  .reference-home-note, .reference-login-copyright, .reference-login-trust { font-size:12px; }
+  .reference-home-panel p, .reference-login-brand > p, .reference-home-description, .reference-home-lead,
+  .reference-home-features span, .reference-login-intro, .reference-login-error { font-size:14px; }
+  .reference-home-primary, .reference-home-signin, .reference-login-submit, .reference-login-form label { font-size:15px; }
+  .reference-login-form-panel h2 { font-size:24px; }
+  .reference-login-form > input, .reference-password-field input { font-size:15px; }
   .reference-login-card { height:auto; min-height:490px; }
   .reference-login-brand, .reference-login-form-panel { height:auto; }
-  .reference-login-form > input, .reference-password-field input { font-size:16px; }
+  .reference-shell .topbar-title { font-size:16px; }
+  .reference-shell .topbar-sub, .reference-shell .who span { font-size:13px; }
+  .reference-shell .who b, .reference-shell .logout-btn { font-size:14px; }
+  .reference-sidebar-brand strong { font-size:14px; }
+  .reference-sidebar-brand small, .reference-sidebar-label, .reference-sidebar-help strong, .reference-sidebar-help p,
+  .reference-sidebar-profile strong, .reference-sidebar-profile small { font-size:13px; }
+  .reference-sidebar-link { font-size:16px; line-height:1.4; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+  .reference-workspace-main .welcome-banner h1, .reference-workspace-main .dashboard-hero h1,
+  .reference-workspace-main .page-head h1 { font-size:24px; }
+  .reference-workspace-main h2, .reference-workspace-main .dashboard-section-head h2 { font-size:17px; }
+  .reference-workspace-main h3 { font-size:16px; }
+  .reference-workspace-main h4, .reference-workspace-main .action-box h4 { font-size:15px; }
+  .reference-workspace-main .welcome-banner p, .reference-workspace-main .dashboard-hero p,
+  .reference-workspace-main .page-head p, .reference-workspace-main .dashboard-section-head p { font-size:14px; }
+  .reference-workspace-main .dashboard-eyebrow, .reference-workspace-main .banner-pill { font-size:13px; }
+  .reference-workspace-main .stat-card .num, .reference-workspace-main .insight-num { font-size:24px; }
+  .reference-workspace-main .stat-card .lbl { font-size:15px; }
+  .reference-workspace-main .section-label, .reference-workspace-main .g-type, .reference-workspace-main .insight-header { font-size:14px; }
+  .reference-workspace-main .btn, .reference-workspace-main .tab, .reference-workspace-main .dashboard-tabs .tab,
+  .reference-workspace-main .subtab { font-size:15px; }
+  .reference-workspace-main .g-desc, .reference-workspace-main .g-meta, .reference-workspace-main .g-ref,
+  .reference-workspace-main .empty-state p, .reference-workspace-main .empty-state-rich p,
+  .reference-workspace-main .how-step-title, .reference-workspace-main .how-step-desc,
+  .reference-workspace-main .field label, .reference-workspace-main .file-drop,
+  .reference-workspace-main .recent-type, .reference-workspace-main .student-info-title,
+  .reference-workspace-main .student-info-value, .reference-workspace-main .student-info-value.mono,
+  .reference-workspace-main .history-item .h-top, .reference-workspace-main .history-item .h-remarks,
+  .reference-workspace-main .desc-box { font-size:14px; }
+  .reference-workspace-main .badge, .reference-workspace-main .pill,
+  .reference-workspace-main .insight-label, .reference-workspace-main .recent-ref,
+  .reference-workspace-main .recent-date, .reference-workspace-main .student-info-label,
+  .reference-workspace-main .folder-tab .stage-name, .reference-workspace-main .folder-tab .stage-status,
+  .reference-workspace-main .history-item .h-when, .reference-workspace-main .attach-chip { font-size:13px; }
+  .reference-workspace-main table th, .reference-workspace-main table td,
+  .reference-workspace-main .user-table td.mono { font-size:14px; line-height:1.5; }
+  .reference-workspace-main input, .reference-workspace-main select, .reference-workspace-main textarea,
+  .reference-workspace-main .field input, .reference-workspace-main .field select,
+  .reference-workspace-main .field textarea, .reference-workspace-main textarea.wide,
+  .reference-workspace-main .action-box textarea,
+  .reference-shell .modal-card input, .reference-shell .modal-card select, .reference-shell .modal-card textarea { font-size:15px; }
+  .reference-shell .modal-card { font-size:14px; line-height:1.5; }
+  .reference-workspace-main .modal-head h2 { font-size:20px; }
+  .reference-workspace-main .modal-head .ref { font-size:13px; }
 }
 @media screen and (max-width:720px) {
   .reference-login-card { min-height:0; }
   .reference-sidebar-link { font-size:15px; }
-  .reference-workspace-main .welcome-banner h1, .reference-workspace-main .dashboard-hero h1, .reference-workspace-main .page-head h1 { font-size:24px; }
+  .reference-workspace-main .welcome-banner h1, .reference-workspace-main .dashboard-hero h1,
+  .reference-workspace-main .page-head h1 { font-size:22px; }
+  .reference-workspace-main .stat-card .num { font-size:22px; }
 }
