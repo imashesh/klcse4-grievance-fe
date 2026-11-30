@@ -21,7 +21,7 @@
 .reference-home,
 .reference-login,
 .reference-shell {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -33,140 +33,140 @@
 
 /* Public entry and sign-in */
 .reference-home-brand strong,
-.reference-home-university strong { font-size: 15px; line-height: 1.35; }
+.reference-home-university strong { font-size: 16px; line-height: 1.35; }
 .reference-home-brand span,
-.reference-home-university span { font-size: 11px; line-height: 1.4; }
-.reference-home-signin { font-size: 14px; line-height: 1.4; }
+.reference-home-university span { font-size: 14px; line-height: 1.4; }
+.reference-home-signin { font-size: 16px; line-height: 1.4; }
 .reference-home-kicker,
-.reference-login-kicker { font-size: 11px; line-height: 1.5; }
+.reference-login-kicker { font-size: 14px; line-height: 1.5; }
 .reference-home-panel h1,
 .reference-login-brand h1 { font-size: clamp(25px, 2.4vw, 31px); line-height: 1.22; }
 .reference-home-content h2 { font-size: clamp(24px, 2.35vw, 30px); line-height: 1.25; }
 .reference-home-panel p,
 .reference-login-brand p,
-.reference-home-description { font-size: 14px; line-height: 1.65; }
-.reference-home-lead { font-size: 14px; line-height: 1.5; }
-.reference-home-features span { font-size: 13px; line-height: 1.5; }
+.reference-home-description { font-size: 16px; line-height: 1.65; }
+.reference-home-lead { font-size: 16px; line-height: 1.5; }
+.reference-home-features span { font-size: 15px; line-height: 1.5; }
 .reference-home-eyebrow,
-.reference-login-eyebrow { font-size: 11px; line-height: 1.4; }
+.reference-login-eyebrow { font-size: 14px; line-height: 1.4; }
 .reference-home-panel-footer,
-.reference-login-brand-foot { font-size: 11px; line-height: 1.5; }
-.reference-home-note { font-size: 11px; line-height: 1.5; }
+.reference-login-brand-foot { font-size: 14px; line-height: 1.5; }
+.reference-home-note { font-size: 14px; line-height: 1.5; }
 .reference-home-primary,
-.reference-login-submit { font-size: 14px; line-height: 1.4; }
-.reference-login-form-panel h2 { font-size: 24px; line-height: 1.3; }
-.reference-login-intro { font-size: 14px; line-height: 1.6; }
-.reference-login-form label { font-size: 14px; line-height: 1.4; }
+.reference-login-submit { font-size: 16px; line-height: 1.4; }
+.reference-login-form-panel h2 { font-size: 28px; line-height: 1.3; }
+.reference-login-intro { font-size: 16px; line-height: 1.6; }
+.reference-login-form label { font-size: 16px; line-height: 1.4; }
 .reference-login-form > input,
-.reference-password-field input { font-size: 14px; line-height: 1.5; }
-.reference-login-error { font-size: 13px; line-height: 1.5; }
-.reference-login-trust { font-size: 12px; line-height: 1.5; }
-.reference-login-copyright { font-size: 11px; line-height: 1.5; }
+.reference-password-field input { font-size: 16px; line-height: 1.5; }
+.reference-login-error { font-size: 15px; line-height: 1.5; }
+.reference-login-trust { font-size: 14px; line-height: 1.5; }
+.reference-login-copyright { font-size: 14px; line-height: 1.5; }
 
 /* Shared header and sidebar */
-.reference-shell .topbar-title { font-size: 15px; line-height: 1.35; }
-.reference-shell .topbar-sub { font-size: 11px; line-height: 1.45; }
-.reference-shell .who b { font-size: 12px; line-height: 1.4; }
-.reference-shell .who span { font-size: 11px; line-height: 1.4; }
-.reference-shell .logout-btn { font-size: 13px; line-height: 1.4; }
-.reference-sidebar-brand strong { font-size: 13px; line-height: 1.4; }
-.reference-sidebar-brand small { font-size: 11px; line-height: 1.4; }
-.reference-sidebar-label { font-size: 11px; line-height: 1.4; }
-.reference-sidebar-link { font-size: 13px; line-height: 1.45; }
-.reference-sidebar-help strong { font-size: 12px; line-height: 1.45; }
-.reference-sidebar-help p { font-size: 12px; line-height: 1.6; }
-.reference-sidebar-profile strong { font-size: 12px; line-height: 1.4; }
-.reference-sidebar-profile small { font-size: 11px; line-height: 1.4; }
+.reference-shell .topbar-title { font-size: 16px; line-height: 1.35; }
+.reference-shell .topbar-sub { font-size: 14px; line-height: 1.45; }
+.reference-shell .who b { font-size: 14px; line-height: 1.4; }
+.reference-shell .who span { font-size: 14px; line-height: 1.4; }
+.reference-shell .logout-btn { font-size: 15px; line-height: 1.4; }
+.reference-sidebar-brand strong { font-size: 15px; line-height: 1.4; }
+.reference-sidebar-brand small { font-size: 14px; line-height: 1.4; }
+.reference-sidebar-label { font-size: 14px; line-height: 1.4; }
+.reference-sidebar-link { font-size: 15px; line-height: 1.45; }
+.reference-sidebar-help strong { font-size: 14px; line-height: 1.45; }
+.reference-sidebar-help p { font-size: 14px; line-height: 1.6; }
+.reference-sidebar-profile strong { font-size: 14px; line-height: 1.4; }
+.reference-sidebar-profile small { font-size: 14px; line-height: 1.4; }
 
 /* Student, Faculty, Coordinator, Deputy HOD, HOD, Administrator */
-.reference-workspace-main { font-size: 14px; line-height: 1.55; }
+.reference-workspace-main { font-size: 16px; line-height: 1.55; }
 .reference-workspace-main .welcome-banner h1,
 .reference-workspace-main .dashboard-hero h1,
 .reference-workspace-main .page-head h1 {
-  font-size: clamp(22px, 2.2vw, 24px);
+  font-size: clamp(24px, 2.4vw, 28px);
   line-height: 1.25;
   letter-spacing: -.02em;
 }
-.reference-workspace-main h2 { font-size: 20px; line-height: 1.35; }
-.reference-workspace-main h3 { font-size: 17px; line-height: 1.4; }
-.reference-workspace-main h4 { font-size: 15px; line-height: 1.45; }
+.reference-workspace-main h2 { font-size: 22px; line-height: 1.35; }
+.reference-workspace-main h3 { font-size: 18px; line-height: 1.4; }
+.reference-workspace-main h4 { font-size: 16px; line-height: 1.45; }
 .reference-workspace-main .welcome-banner p,
 .reference-workspace-main .dashboard-hero p,
 .reference-workspace-main .page-head p,
-.reference-workspace-main .dashboard-section-head p { font-size: 13px; line-height: 1.6; }
-.reference-workspace-main .dashboard-eyebrow { font-size: 11px; line-height: 1.4; }
-.reference-workspace-main .banner-pill { font-size: 12px; line-height: 1.45; }
-.reference-workspace-main .stat-card .num { font-size: clamp(24px, 2.2vw, 27px); line-height: 1.2; }
-.reference-workspace-main .stat-card .lbl { font-size: 12px; line-height: 1.5; }
-.reference-workspace-main .section-label { font-size: 13px; line-height: 1.45; }
-.reference-workspace-main .dashboard-section-head h2 { font-size: 19px; line-height: 1.35; }
+.reference-workspace-main .dashboard-section-head p { font-size: 15px; line-height: 1.6; }
+.reference-workspace-main .dashboard-eyebrow { font-size: 14px; line-height: 1.4; }
+.reference-workspace-main .banner-pill { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .stat-card .num { font-size: clamp(26px, 2.4vw, 30px); line-height: 1.2; }
+.reference-workspace-main .stat-card .lbl { font-size: 14px; line-height: 1.5; }
+.reference-workspace-main .section-label { font-size: 15px; line-height: 1.45; }
+.reference-workspace-main .dashboard-section-head h2 { font-size: 20px; line-height: 1.35; }
 
 /* Navigation, actions and grievance summaries */
 .reference-workspace-main .tab,
 .reference-workspace-main .dashboard-tabs .tab,
 .reference-workspace-main .subtab,
-.reference-workspace-main .btn { font-size: 13px; line-height: 1.45; }
-.reference-workspace-main .g-type { font-size: 14px; line-height: 1.5; }
-.reference-workspace-main .g-desc { font-size: 13px; line-height: 1.6; }
-.reference-workspace-main .g-ref { font-size: 12px; line-height: 1.45; }
-.reference-workspace-main .g-meta { font-size: 12px; line-height: 1.5; }
-.reference-workspace-main .badge { font-size: 11px; line-height: 1.4; }
+.reference-workspace-main .btn { font-size: 15px; line-height: 1.45; }
+.reference-workspace-main .g-type { font-size: 16px; line-height: 1.5; }
+.reference-workspace-main .g-desc { font-size: 15px; line-height: 1.6; }
+.reference-workspace-main .g-ref { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .g-meta { font-size: 14px; line-height: 1.5; }
+.reference-workspace-main .badge { font-size: 14px; line-height: 1.4; }
 .reference-workspace-main .empty-state p,
-.reference-workspace-main .empty-state-rich p { font-size: 13px; line-height: 1.6; }
-.reference-workspace-main .how-step-title { font-size: 13px; line-height: 1.5; }
-.reference-workspace-main .how-step-desc { font-size: 12px; line-height: 1.5; }
+.reference-workspace-main .empty-state-rich p { font-size: 15px; line-height: 1.6; }
+.reference-workspace-main .how-step-title { font-size: 15px; line-height: 1.5; }
+.reference-workspace-main .how-step-desc { font-size: 14px; line-height: 1.5; }
 
 /* Forms, account management, tables and grievance details */
-.reference-workspace-main .field label { font-size: 13px; line-height: 1.45; }
+.reference-workspace-main .field label { font-size: 15px; line-height: 1.45; }
 .reference-workspace-main .field input,
 .reference-workspace-main .field select,
 .reference-workspace-main .field textarea,
 .reference-workspace-main textarea.wide,
-.reference-workspace-main .action-box textarea { font-size: 14px; line-height: 1.5; }
-.reference-workspace-main .file-drop { font-size: 13px; line-height: 1.5; }
-.reference-workspace-main .user-table th { font-size: 11px; line-height: 1.5; }
-.reference-workspace-main .user-table td { font-size: 13px; line-height: 1.5; }
-.reference-workspace-main .user-table td.mono { font-size: 12px; }
-.reference-workspace-main .pill { font-size: 11px; line-height: 1.4; }
-.reference-workspace-main .insight-header { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .action-box textarea { font-size: 16px; line-height: 1.5; }
+.reference-workspace-main .file-drop { font-size: 15px; line-height: 1.5; }
+.reference-workspace-main .user-table th { font-size: 14px; line-height: 1.5; }
+.reference-workspace-main .user-table td { font-size: 15px; line-height: 1.5; }
+.reference-workspace-main .user-table td.mono { font-size: 14px; }
+.reference-workspace-main .pill { font-size: 14px; line-height: 1.4; }
+.reference-workspace-main .insight-header { font-size: 16px; line-height: 1.45; }
 .reference-workspace-main .insight-num { font-size: 26px; line-height: 1.2; }
-.reference-workspace-main .insight-label { font-size: 12px; line-height: 1.45; }
-.reference-workspace-main .recent-type { font-size: 13px; line-height: 1.5; }
+.reference-workspace-main .insight-label { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .recent-type { font-size: 15px; line-height: 1.5; }
 .reference-workspace-main .recent-ref,
-.reference-workspace-main .recent-date { font-size: 11px; line-height: 1.45; }
-.reference-workspace-main .modal-head h2 { font-size: 20px; line-height: 1.35; }
-.reference-workspace-main .modal-head .ref { font-size: 12px; line-height: 1.45; }
-.reference-workspace-main .student-info-title { font-size: 13px; line-height: 1.45; }
-.reference-workspace-main .student-info-label { font-size: 11px; line-height: 1.45; }
+.reference-workspace-main .recent-date { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .modal-head h2 { font-size: 22px; line-height: 1.35; }
+.reference-workspace-main .modal-head .ref { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .student-info-title { font-size: 15px; line-height: 1.45; }
+.reference-workspace-main .student-info-label { font-size: 14px; line-height: 1.45; }
 .reference-workspace-main .student-info-value,
-.reference-workspace-main .student-info-value.mono { font-size: 13px; line-height: 1.5; }
+.reference-workspace-main .student-info-value.mono { font-size: 15px; line-height: 1.5; }
 .reference-workspace-main .folder-tab .stage-name,
-.reference-workspace-main .folder-tab .stage-status { font-size: 11px; line-height: 1.45; }
-.reference-workspace-main .history-item .h-top { font-size: 13px; line-height: 1.5; }
-.reference-workspace-main .history-item .h-when { font-size: 11px; line-height: 1.45; }
+.reference-workspace-main .folder-tab .stage-status { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .history-item .h-top { font-size: 15px; line-height: 1.5; }
+.reference-workspace-main .history-item .h-when { font-size: 14px; line-height: 1.45; }
 .reference-workspace-main .history-item .h-remarks,
-.reference-workspace-main .desc-box { font-size: 13px; line-height: 1.6; }
-.reference-workspace-main .attach-chip { font-size: 12px; line-height: 1.45; }
-.reference-workspace-main .action-box h4 { font-size: 15px; line-height: 1.4; }
+.reference-workspace-main .desc-box { font-size: 15px; line-height: 1.6; }
+.reference-workspace-main .attach-chip { font-size: 14px; line-height: 1.45; }
+.reference-workspace-main .action-box h4 { font-size: 16px; line-height: 1.4; }
 
 /* Small screens retain readable controls without oversized headings */
 @media (max-width: 720px) {
   .reference-home-panel h1,
   .reference-login-brand h1 { font-size: 25px; }
-  .reference-home-content h2 { font-size: 24px; }
+  .reference-home-content h2 { font-size: 28px; }
   .reference-login-form-panel h2 { font-size: 23px; }
   .reference-workspace-main .welcome-banner h1,
   .reference-workspace-main .dashboard-hero h1,
   .reference-workspace-main .page-head h1 { font-size: 22px; }
-  .reference-workspace-main .stat-card .num { font-size: 24px; }
-  .reference-sidebar-link { font-size: 13px; }
+  .reference-workspace-main .stat-card .num { font-size: 28px; }
+  .reference-sidebar-link { font-size: 15px; }
 }
 @media (max-width: 420px) {
-  .reference-home-brand strong { font-size: 13px; }
-  .reference-home-signin { font-size: 13px; }
+  .reference-home-brand strong { font-size: 15px; }
+  .reference-home-signin { font-size: 15px; }
   .reference-login-form label,
   .reference-login-form > input,
-  .reference-password-field input { font-size: 14px; }
+  .reference-password-field input { font-size: 16px; }
 }
 
 
@@ -241,7 +241,7 @@
 .reference-login-logo img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
 .reference-login-kicker {
   color: #f5cf79;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: .16em;
 }
@@ -257,7 +257,7 @@
   max-width: 320px;
   margin: 16px 0 0;
   color: #d3deed;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 .reference-login-form-panel {
@@ -273,7 +273,7 @@
 .reference-login-eyebrow {
   margin: 0;
   color: #b28a3d;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -281,7 +281,7 @@
 .reference-login-form-panel h2 {
   margin: 10px 0 0;
   color: #0f172a;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -.02em;
@@ -289,7 +289,7 @@
 .reference-login-intro {
   margin: 9px 0 0;
   color: #64748b;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
 }
 .reference-login-form {
@@ -301,7 +301,7 @@
 .reference-login-form label {
   margin: 0 0 6px;
   color: #334155;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 650;
 }
 .reference-login-form > input,
@@ -316,7 +316,7 @@
   background: #fff;
   color: #0f172a;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
 }
 .reference-login-form > input { margin: 0 0 19px; }
 .reference-password-field {
@@ -352,7 +352,7 @@
   border-radius: 12px;
   background: #142b4b;
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 5px 12px rgba(20,43,75,.14);
@@ -364,13 +364,13 @@
   border-radius: 9px;
   background: #fef2f2;
   color: #b42318;
-  font-size: 13px;
+  font-size: 15px;
 }
 .reference-login-copyright {
   margin: 29px 0 0;
   text-align: center;
   color: #94a3b8;
-  font-size: 12px;
+  font-size: 14px;
 }
 @media (max-width: 720px) {
   .reference-login { padding: 16px; }
@@ -378,7 +378,7 @@
   .reference-login-brand { height: auto; min-height: 0; padding: 24px 27px; }
   .reference-login-logo { width: 58px; height: 58px; margin-bottom: 14px; border-radius: 15px; }
   .reference-login-brand h1 { margin: 10px 0; font-size: 25px; }
-  .reference-login-brand > p { margin-top: 6px; font-size: 12px; line-height: 1.5; }
+  .reference-login-brand > p { margin-top: 6px; font-size: 14px; line-height: 1.5; }
   .reference-login-form-panel { height: auto; padding: 24px 27px; }
   .reference-login-heading { margin-bottom: 18px; }
   .reference-login-copyright { margin-top: 18px; }
@@ -387,4 +387,25 @@
   .reference-login { align-items: flex-start; }
   .reference-login-card { height: auto; min-height: 460px; }
   .reference-login-brand, .reference-login-form-panel { height: auto; }
+}
+
+/* Readability parity across all role workspaces. */
+@media screen {
+  .reference-shell, .reference-home, .reference-login, .reference-workspace-main { font-size:16px; line-height:1.55; }
+  .reference-sidebar-link { font-size:16px; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+  .reference-workspace-main .stat-card .lbl { font-size:15px; }
+  .reference-workspace-main .btn, .reference-workspace-main .tab, .reference-workspace-main .subtab { font-size:15px; }
+  .reference-workspace-main table th, .reference-workspace-main table td { font-size:14px; line-height:1.5; }
+  .reference-workspace-main .badge, .reference-workspace-main .pill { font-size:13px; }
+  .reference-workspace-main input, .reference-workspace-main select, .reference-workspace-main textarea { font-size:16px; }
+  .reference-shell .modal-card { font-size:16px; line-height:1.55; }
+  .reference-shell .modal-card input, .reference-shell .modal-card select, .reference-shell .modal-card textarea { font-size:16px; }
+  .reference-login-card { height:auto; min-height:490px; }
+  .reference-login-brand, .reference-login-form-panel { height:auto; }
+  .reference-login-form > input, .reference-password-field input { font-size:16px; }
+}
+@media screen and (max-width:720px) {
+  .reference-login-card { min-height:0; }
+  .reference-sidebar-link { font-size:15px; }
+  .reference-workspace-main .welcome-banner h1, .reference-workspace-main .dashboard-hero h1, .reference-workspace-main .page-head h1 { font-size:24px; }
 }
