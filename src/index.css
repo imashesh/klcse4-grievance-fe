@@ -1784,3 +1784,15 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
   .reference-home-content h2 { font-size:24px; }
   .reference-workspace-main .welcome-banner h1,.reference-workspace-main .dashboard-hero h1,.reference-workspace-main .page-head h1 { font-size:22px; }
 }
+
+/* Certification master typography — screen only */
+@media screen {
+.reference-home,.reference-login,.reference-shell {font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+.reference-sidebar-link{font-size:16px;line-height:1.45;font-weight:600}
+.reference-workspace-main h2{font-size:17px;line-height:1.4}
+.reference-workspace-main .stat-card .lbl{font-size:15px;line-height:1.4}
+.reference-workspace-main .tab,.reference-workspace-main .btn,.reference-workspace-main button,.reference-workspace-main input,.reference-workspace-main select,.reference-workspace-main textarea{font-size:15px;line-height:1.4}
+.reference-workspace-main td,.reference-workspace-main th,.reference-workspace-main .field label,.reference-workspace-main .g-card p,.reference-workspace-main .form-card p,.reference-workspace-main .page-head p,.reference-workspace-main .welcome-banner p,.reference-workspace-main .dashboard-hero p{font-size:14px;line-height:1.5}
+.reference-shell .topbar-sub{font-size:14px;line-height:1.4}
+}
+@media screen and (max-width:700px){.reference-sidebar-link{font-size:15px}.reference-shell .topbar-sub{font-size:13px}}
