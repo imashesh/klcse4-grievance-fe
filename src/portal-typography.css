@@ -604,3 +604,6 @@
   .reference-login .reference-login-form-panel,.reference-home .reference-home-content { padding:28px; }
   .reference-shell .modal-head { padding:16px; }
 }
+
+/* KLCSE4 shared readable typography standard */
+.reference-shell .reference-workspace-main{font-size:16px;line-height:1.6}.reference-workspace-main :is(.page-head,.welcome-banner,.dashboard-hero) h1{font-size:24px}.reference-workspace-main h2,.reference-workspace-main .dashboard-section-head h2{font-size:18px}.reference-workspace-main :is(.page-head,.welcome-banner,.dashboard-hero,.dashboard-section-head,.form-card,.g-card) p,.reference-workspace-main .field label{font-size:16px;line-height:1.6}.reference-workspace-main :is(button,input,select,textarea,.btn,.tab,.subtab),.reference-shell .modal-card :is(input,select,textarea,button,label),.reference-login .reference-login-form :is(input,label),.reference-login .reference-login-submit{font-size:16px}.reference-workspace-main table :is(th,td),.reference-shell .modal-card table :is(th,td){font-size:15px}.reference-shell .modal-card{font-size:16px;line-height:1.6}.reference-shell .modal-head h2{font-size:20px}
