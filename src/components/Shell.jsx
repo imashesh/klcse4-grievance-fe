@@ -54,14 +54,14 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
               {path:"/dashboard/new", label:"File New Grievance", Icon:Plus}
             ].map(({path,label,Icon}) => <button key={path} className={`reference-sidebar-link ${currentPath === path ? "active" : ""}`} aria-current={currentPath === path ? "page" : undefined} onClick={() => navigate(path)}><Icon size={17}/>{label}</button>)}
           </> : null}
-          {hasAdminAccess && <>
-            <button className={`reference-sidebar-link workspace-heading ${adminVisible ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate("/dashboard");}}><ShieldCheck size={17}/> Admin</button>
-            {[[ "overview","Dashboard",LayoutDashboard],["register","All Grievances",Inbox],["downloads","Download Grievances",FileText],["delete","Delete Grievances",Trash2],["users","User Management",UserRound],["audit","Deletion Audit History",ClipboardList]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link workspace-child ${adminVisible && adminView === view ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate(view === "overview" ? "/dashboard" : `/dashboard/${view}`);}}><Icon size={17}/>{label}</button>)}
-          </>}
           {(reviewRole || hasDeputyAccess) && <>
-            {showBoth && <div className="workspace-divider" aria-hidden="true"/>}
             {showBoth && <button className={`reference-sidebar-link workspace-heading ${reviewVisible ? "active" : ""}`} onClick={() => {setWorkspace("deputy_hod");navigate("/dashboard");}}><LayoutDashboard size={17}/> Deputy HOD</button>}
             {[[ "home","Dashboard",LayoutDashboard],["scope","All Grievances",Inbox],["pending","Pending Action",Clock],["forwarded","Forwarded Grievances",ArrowRight],["resolved","Resolved Grievances",CheckCircle2]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${showBoth ? "workspace-child" : ""} ${reviewVisible && reviewView === view ? "active" : ""}`} aria-current={reviewVisible && reviewView === view ? "page" : undefined} onClick={() => {if(showBoth)setWorkspace("deputy_hod");navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`);}}><Icon size={17}/>{label}</button>)}
+          </>}
+          {hasAdminAccess && <>
+            {showBoth && <div className="workspace-divider" aria-hidden="true"/>}
+            <button className={`reference-sidebar-link workspace-heading ${adminVisible ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate("/dashboard");}}><ShieldCheck size={17}/> Admin</button>
+            {[[ "overview","Dashboard",LayoutDashboard],["register","All Grievances",Inbox],["downloads","Download Grievances",FileText],["delete","Delete Grievances",Trash2],["users","User Management",UserRound],["audit","Deletion Audit History",ClipboardList]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link workspace-child ${adminVisible && adminView === view ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate(view === "overview" ? "/dashboard" : `/dashboard/${view}`);}}><Icon size={17}/>{label}</button>)}
           </>}
           {!showBoth && !reviewVisible && currentUser.role !== "student" && (
           <div className="reference-sidebar-profile"><span><UserRound size={18}/></span><div><strong>{currentUser.name}</strong><small>ID: {currentUser.loginId}</small></div><button type="button" onClick={onLogout} title="Sign out" aria-label="Sign out"><LogOut size={16}/></button></div>
