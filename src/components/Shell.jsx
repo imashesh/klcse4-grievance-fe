@@ -10,10 +10,12 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
   // The server re-verifies account credentials and the deletion key before any deletion.
   // Do not hide the control because a previously saved login profile lacks adminAccess.
   const isDualRole = String(currentUser.loginId).trim() === "4868" && (currentUser.role === "deputy_hod" || currentUser.role === "admin");
-  const hasAdminAccess = isDualRole;
+  const hasAdminAccess = isDualRole && currentUser.adminAccess === true;
   const hasDeputyAccess = currentUser.role === "deputy_hod" || (isDualRole && currentUser.deputyHodProfile?.role === "deputy_hod");
   const deputyUser = currentUser.role === "deputy_hod" ? currentUser : currentUser.deputyHodProfile;
   const showBoth = hasAdminAccess && hasDeputyAccess;
+  const adminVisible = hasAdminAccess && (!showBoth || workspace === "admin");
+  const adminView = ({"/dashboard/register":"register","/dashboard/downloads":"downloads","/dashboard/delete":"delete","/dashboard/users":"users","/dashboard/audit":"audit"})[currentPath] || "overview";
 
   const reviewRole = ["faculty","coordinator","deputy_hod","hod"].includes(currentUser.role) || hasDeputyAccess;
   const reviewVisible = reviewRole && (!showBoth || workspace === "deputy_hod");
@@ -32,7 +34,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
           <div className="who">
             <b>{currentUser.name}</b>
             <span>
-              {isDualRole ? "Admin · Deputy HOD" : ROLE_LABELS[currentUser.role]}
+              {showBoth ? "Admin · Deputy HOD" : ROLE_LABELS[currentUser.role]}
               {currentUser.batch ? ` · ${currentUser.batch}` : ""}
               {currentUser.categories ? ` · ${currentUser.categories}` : ""}
             </span>
@@ -55,6 +57,10 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
             <button className={`reference-sidebar-link ${workspace === "admin" ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate("/dashboard");}}><ShieldCheck size={17}/> Admin</button>
             <button className={`reference-sidebar-link ${workspace === "deputy_hod" ? "active" : ""}`} onClick={() => {setWorkspace("deputy_hod");navigate("/dashboard");}}><LayoutDashboard size={17}/> Deputy HOD</button>
           </> : reviewRole ? null : <div className="reference-sidebar-link active"><LayoutDashboard size={17}/> {ROLE_LABELS[currentUser.role] || "Dashboard"}</div>}
+          {adminVisible && <>
+            <div className="reference-sidebar-label">ADMIN WORKSPACE</div>
+            {[["overview","Dashboard",LayoutDashboard],["register","All Grievances",Inbox],["downloads","Download Grievances",FileText],["delete","Delete Grievances",Trash2],["users","User Management",UserRound],["audit","Deletion Audit History",ClipboardList]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${adminView === view ? "active" : ""}`} onClick={() => navigate(view === "overview" ? "/dashboard" : `/dashboard/${view}`)}><Icon size={17}/>{label}</button>)}
+          </>}
           {reviewVisible && <>
             {[[ "home","Dashboard",LayoutDashboard],["scope","All Grievances",Inbox],["pending","Pending Action",Clock],["forwarded","Forwarded Grievances",ArrowRight],["resolved","Resolved Grievances",CheckCircle2]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${reviewView === view ? "active" : ""}`} aria-current={reviewView === view ? "page" : undefined} onClick={() => navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`)}><Icon size={17}/>{label}</button>)}
           </>}
@@ -79,7 +85,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
         <ApproverDashboard user={currentUser} stage="hod" canReject={true} showToast={showToast} view={reviewView} navigate={navigate} />
       )}
       {hasAdminAccess && (!showBoth || workspace === "admin") && (
-        <AdminDashboard user={currentUser} showToast={showToast} />
+        <AdminDashboard user={currentUser} showToast={showToast} tab={adminView} navigate={navigate} />
       )}
 
         </div>
