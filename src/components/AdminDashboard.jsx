@@ -1,3 +1,4 @@
+import GrievanceCard from "./GrievanceCard";
 import { useState, useEffect, useCallback } from "react";
 import { Search, Plus, Users, FileText, Pencil, Trash2, X, Check, BarChart3, ClipboardList, CheckCircle2, XCircle, Clock, TrendingUp, Download } from "lucide-react";
 import { BATCHES, CATEGORIES, STAGE_META } from "../constants";
@@ -426,6 +427,8 @@ export function PermanentDeleteGrievanceModal({ grievance, adminLoginId, onClose
 function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }) {
   const [grievances, setGrievances] = useState([]);
   const [q, setQ] = useState("");
+  const [page,setPage]=useState(0);
+  const [loadError,setLoadError]=useState(false);
   const [statusFilter, setStatusFilter] = useState("All");
   const [selected, setSelected] = useState(null);
   const [deletingGrievance, setDeletingGrievance] = useState(null);
@@ -433,9 +436,11 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
 
   const load = useCallback(async () => {
     try {
+      setLoadError(false);
       const data = await getAllGrievances();
       setGrievances(data);
     } catch (err) {
+      setLoadError(true);
       console.error("Failed to load register", err);
     } finally {
       setLoading(false);
@@ -456,6 +461,8 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
     return matchesQ && matchesStatus && (!closedOnly || ["Resolved","Rejected"].includes(g.status));
   });
 
+  const currentPage=Math.min(page,Math.max(0,filtered.length-1));
+  if (loadError) return <div role="alert">Unable to load grievances. <button className="btn" onClick={load}>Retry</button></div>;
   if (loading) return <div className="empty-state"><p>Loading…</p></div>;
 
   return (
@@ -464,9 +471,9 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
         <div style={{position:"relative", flex:1, minWidth:220}}>
           <Search size={14} style={{position:"absolute", left:12, top:12, color:"var(--slate-light)"}}/>
           <input style={{width:"100%", padding:"10px 12px 10px 34px", border:"1px solid var(--paper-line)", borderRadius:3, fontSize:13.5, background:"#fff"}}
-            placeholder="Search by ref no, student, or type…" value={q} onChange={e => setQ(e.target.value)} />
+            placeholder="Search by ref no, student, or type…" value={q} onChange={e => {setQ(e.target.value);setPage(0);}} />
         </div>
-        <select style={{padding:"10px 12px", border:"1px solid var(--paper-line)", borderRadius:3, background:"#fff", fontSize:13.5}} value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+        <select style={{padding:"10px 12px", border:"1px solid var(--paper-line)", borderRadius:3, background:"#fff", fontSize:13.5}} value={statusFilter} onChange={e => {setStatusFilter(e.target.value);setPage(0);}}>
           {["All", "Pending", "Resolved", "Rejected"].map(s => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
@@ -475,33 +482,15 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
         <div className="empty-state"><FileText size={40}/><h3>No matching records</h3><p>Try a different search term or filter.</p></div>
       ) : (
         <div className="g-list">
-          {filtered.sort((a,b) => b.createdAt - a.createdAt).map(g => (
-            <div className="g-card" key={g.id} onClick={() => setSelected(g)}>
-              <div className="g-card-top">
-                <span className="g-ref">{g.refNo}</span>
-                <div style={{display:"flex", gap:10, alignItems:"center"}}>
-                  <StatusBadge status={g.status} />
-                  {closedOnly && (g.status === "Resolved" || g.status === "Rejected") && (
-                    <button type="button" className="btn btn-ghost" aria-label={`Permanently delete ${g.refNo}`} title="Permanently delete closed grievance"
-                      style={{display:"inline-flex", alignItems:"center", gap:6, padding:"7px 10px", border:"1px solid #b42318", color:"#b42318", fontSize:12, fontWeight:700, cursor:"pointer", flexShrink:0}}
-                      onClick={e => { e.stopPropagation(); setDeletingGrievance(g); }}>
-                      <Trash2 size={15}/> Delete
-                    </button>
-                  )}
-                </div>
-              </div>
-              <div className="g-type">{g.typeLabel}</div>
-              <div className="g-meta">
-                <span>By {g.studentName} ({g.batch})</span>
-                <span>Category: {g.category}</span>
-                <span>Stage: {g.currentStage === "closed" ? "Closed" : STAGE_META[g.currentStage]?.label}</span>
-                <span>Filed {fmtDate(g.createdAt)}</span>
-              </div>
-            </div>
+          {filtered.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(currentPage,currentPage+1).map(g => (
+            <GrievanceCard key={g.id} g={g} administrative forwarded={g.status==="Pending" && (g.history||[]).some(h=>h.action==="approved")} onDetails={()=>setSelected(g)}>
+              {closedOnly && ["Resolved","Rejected"].includes(g.status) && <button className="btn btn-ghost grievance-danger-action" onClick={()=>setDeletingGrievance(g)}><Trash2 size={15}/> Delete</button>}
+            </GrievanceCard>
           ))}
         </div>
       )}
 
+      {filtered.length>0 && <div className="premium-register-pagination"><span>Showing {currentPage+1} of {filtered.length}</span><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button className="btn btn-sm" disabled={currentPage+1>=filtered.length} onClick={()=>setPage(currentPage+1)}>Next</button></div>}
       {selected && <GrievanceDetailModal grievance={selected} onClose={() => setSelected(null)} actor={null} canReject={false} onAct={() => {}} />}
       {deletingGrievance && (
         <PermanentDeleteGrievanceModal key={deletingGrievance.id} grievance={deletingGrievance} adminLoginId={adminLoginId} showToast={showToast}
