@@ -1,3 +1,4 @@
+import GrievanceCard from "./GrievanceCard";
 import { useState, useEffect, useCallback } from "react";
 import { ClipboardList, Clock, CheckCircle2, Inbox, AlertTriangle, Trash2, LayoutDashboard, ArrowRight, RefreshCw, UserRound, CalendarDays, FileText } from "lucide-react";
 import { STAGE_META } from "../constants";
@@ -124,43 +125,14 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
       ) : (
         <div className="g-list dashboard-grievance-list">
           {filtered.slice(currentPage*pageSize,(currentPage+1)*pageSize).map(g => (
-            <div className={`g-card dashboard-grievance-card review-case-card ${actionable(g) ? "review-case-actionable" : ""}`} key={g.id} onClick={() => {setDecision(null);setSelected(g);}}>
-              <div className="g-card-top">
-                <span className="g-ref">{g.refNo}</span>
-                <div style={{display:"flex", gap:10, alignItems:"center", flexWrap:"wrap", justifyContent:"flex-end"}}>
-                  <StatusBadge status={g.status} />
-                  {canPermanentlyDelete && ["resolved", "rejected"].includes(String(g.status || "").trim().toLowerCase()) && (
-                    <button type="button" className="btn btn-ghost grievance-danger-action"
-                      aria-label={`Permanently delete grievance ${g.refNo}`}
-                      title="Permanently delete this closed grievance"
-                      style={{display:"inline-flex", alignItems:"center", gap:7, padding:"8px 12px", border:"2px solid #b42318", color:"#b42318", background:"#fff", fontSize:13, fontWeight:700, cursor:"pointer", flexShrink:0}}
-                      onClick={event => { event.stopPropagation(); setDeletingGrievance(g); }}>
-                      <Trash2 size={16}/> Delete Grievance
-                    </button>
-                  )}
-                </div>
-              </div>
-              <div className="review-case-category">{g.category || "Grievance"} · {g.status === "Pending" ? STAGE_META[g.currentStage]?.label || g.currentStage : "Closed"}</div>
-              <div className="g-type"><FileText size={19}/>{g.typeLabel}</div>
-              <div className="g-desc">{String(g.description || "").slice(0, 160)}{String(g.description || "").length > 160 ? "…" : ""}</div>
-              <div className="g-meta">
-                <div className="review-case-student"><span className="review-case-avatar"><UserRound size={19}/></span><div><strong>{g.studentName}</strong><small>{g.studentId} · {g.batch}</small></div></div>
-                <span className="review-case-date"><CalendarDays size={15}/> {fmtDate(g.createdAt)}</span>
-              </div>
-              {stage === "hod" && g.status === "Pending" && g.currentStage === "hod" && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Forwarded by Deputy HOD ({g.category})</strong><small>Awaiting your final decision as HOD</small></div></div>}
-              {singleCard && g.status === "Pending" && !actionable(g) && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>{(coordinator || deputy || stage === "hod") ? "Pending review at current stage" : "Forwarded successfully · Under review"}</small></div></div>}
-              {g.status === "Pending" && g.currentStage === "faculty" && own(g) && <div className="counsellor-awaiting" style={{background:"#fcf1db",color:"#946200"}}><strong>Your Counselling Student</strong></div>}
-              {g.status === "Resolved" && <div className="counsellor-awaiting" style={{background:"#e6f3eb",color:"#21633e"}}><strong>Grievance resolved</strong></div>}
-              {actionable(g) && stage !== "faculty" && stage !== "hod" && g.currentStage === stage && <div className="counsellor-awaiting"><strong>Forwarded by {g.history?.filter(h=>h.action==="approved").at(-1)?.actorName || (stage === "coordinator" ? "Counsellor" : "Year Coordinator")}</strong></div>}
-              <div className="review-card-actions">
-                <button className="btn btn-ghost" onClick={e => {e.stopPropagation();setDecision(null);setSelected(g);}}>View Details</button>
-                {actionable(g) && <>
-                  {stage !== "hod" && <button className="btn review-forward" onClick={e => {e.stopPropagation();setDecision("approved");setSelected(g);}}>Forward <ArrowRight size={15}/></button>}
-                  <button className="btn review-resolve" onClick={e => {e.stopPropagation();setDecision("resolved");setSelected(g);}}>Resolve <CheckCircle2 size={15}/></button>
-                </>}
-                {!singleCard && g.status === "Pending" && g.currentStage !== stage && <span>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage}</span>}
-              </div>
-            </div>
+            <GrievanceCard key={g.id} g={g} actionable={actionable(g)} forwarded={forwarded.some(item=>item.id===g.id)} onDetails={()=>{setDecision(null);setSelected(g);}}>
+              {actionable(g) && <>
+                {stage !== "hod" && <button className="btn review-forward" onClick={()=>{setDecision("approved");setSelected(g);}}>Forward <ArrowRight size={15}/></button>}
+                <button className="btn review-resolve" onClick={()=>{setDecision("resolved");setSelected(g);}}>Resolve <CheckCircle2 size={15}/></button>
+              </>}
+              {canPermanentlyDelete && ["resolved","rejected"].includes(String(g.status||"").toLowerCase()) && <button className="btn btn-ghost grievance-danger-action" onClick={()=>setDeletingGrievance(g)}><Trash2 size={16}/> Delete Grievance</button>}
+              {!actionable(g) && <small>View only</small>}
+            </GrievanceCard>
           ))}
         </div>
       )}
