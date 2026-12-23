@@ -2019,3 +2019,19 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .counsellor-awaiting strong{font-size:16px;font-weight:650}
 .counsellor-awaiting small{font-size:14px;color:#64748b;margin-top:4px}
 @media(max-width:600px){.approver-page.counsellor-review .review-case-card{padding:16px}.approver-page.counsellor-review .review-pagination{gap:5px}}
+
+/* Compact role navigation: preserve readable labels and avoid nested scrolling. */
+@media (min-width:721px) {
+ .reference-shell .reference-sidebar {padding:12px 10px;gap:3px;align-self:stretch;}
+ .reference-shell .reference-sidebar-brand {display:none;}
+ .reference-shell .reference-sidebar-label {margin:5px 8px 4px;}
+ .reference-shell .reference-sidebar .reference-sidebar-link {padding:8px 10px;line-height:1.25;min-height:36px;gap:9px;}
+ .reference-shell .dual-role-sidebar {gap:1px;width:260px;flex-basis:260px;}
+ .reference-shell .dual-role-sidebar .reference-sidebar-link {padding:5px 8px;min-height:32px;line-height:1.25;}
+ .reference-shell .dual-role-sidebar .workspace-child {padding-left:18px;}
+ .reference-shell .dual-role-sidebar .workspace-heading {font-weight:750;margin-top:3px;}
+ .reference-shell .reference-sidebar-profile {margin-top:8px;padding-top:8px;}
+}
+@media (min-width:721px) and (max-height:650px) {
+ .reference-shell .dual-role-sidebar .reference-sidebar-link {padding-top:3px;padding-bottom:3px;min-height:28px;}
+}
