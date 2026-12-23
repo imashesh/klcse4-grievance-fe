@@ -42,9 +42,9 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
       </div>
 
       <div className="reference-workspace-layout">
-        <aside className="reference-sidebar" aria-label="Portal navigation">
+        <aside className={`reference-sidebar ${reviewVisible ? "review-sidebar" : ""}`} aria-label="Portal navigation">
           <div className="reference-sidebar-brand"><img src="/kl_logo.svg" alt="KL"/><div><strong>KL CSE-4</strong><small>GRIEVANCE PORTAL</small></div></div>
-          <div className="reference-sidebar-label">WORKSPACE</div>
+          <div className="reference-sidebar-label">{reviewVisible ? ({faculty:"COUNSELLOR WORKSPACE",coordinator:"YEAR COORDINATOR WORKSPACE",deputy_hod:"DEPUTY HOD WORKSPACE",hod:"HOD WORKSPACE"})[showBoth ? "deputy_hod" : currentUser.role] : "WORKSPACE"}</div>
           {currentUser.role === "student" ? <>
             {[
               {path:"/dashboard", label:"Dashboard", Icon:LayoutDashboard},
