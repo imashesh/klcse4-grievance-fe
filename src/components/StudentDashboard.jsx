@@ -146,7 +146,6 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
           <div className="welcome-banner-meta">
             <span className="banner-pill">ID: {user.loginId}</span>
             <span className="banner-pill">Batch: {user.batch}</span>
-            {user.facultyId && <span className="banner-pill">Faculty: {user.facultyId}</span>}
           </div>
         </div>
         <button className="btn btn-brass" onClick={() => setTab("new")} style={{flexShrink:0}}><Plus size={16}/> File New Grievance</button>
