@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Plus, FileText, Upload, Clock, CheckCircle2, XCircle, AlertTriangle, BookOpen, HelpCircle, ArrowRight } from "lucide-react";
+import { LayoutDashboard, Plus, FileText, Upload, Clock, CheckCircle2, XCircle, AlertTriangle, BookOpen, HelpCircle, ArrowRight } from "lucide-react";
 import { GRIEVANCE_TYPES, STAGE_META } from "../constants";
 import { getMyGrievances, createGrievance } from "../api";
 import StatusBadge from "./StatusBadge";
@@ -147,17 +147,14 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
   return (
     <div className={`container student-home ${tab !== "home" ? "student-compact-page" : ""}`}>
       {tab === "home" && <>
-      {/* Welcome Banner */}
-      <div className="welcome-banner">
-        <div className="welcome-banner-content">
-          <h1>Welcome, {user.name}</h1>
-          <p>Your personal workspace for submitting and tracking departmental grievances.</p>
-          <div className="welcome-banner-meta">
-            <span className="banner-pill">ID: {user.loginId}</span>
-            <span className="banner-pill">Batch: {user.batch}</span>
-          </div>
+      <div className="student-page-hero">
+        <span className="student-page-icon"><LayoutDashboard size={26}/></span>
+        <div>
+          <span className="student-page-kicker">STUDENT WORKSPACE</span>
+          <h2>Dashboard</h2>
+          <p>Welcome, {user.name} · ID: {user.loginId} · Batch: {user.batch}</p>
         </div>
-        <button className="btn btn-brass" onClick={() => setTab("new")} style={{flexShrink:0}}><Plus size={16}/> File New Grievance</button>
+        <button className="btn btn-brass" onClick={() => setTab("new")}><Plus size={16}/> File New Grievance</button>
       </div>
 
       {/* Stat Cards with Icons */}
