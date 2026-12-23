@@ -1,3 +1,4 @@
+import Pagination from "./Pagination";
 import { useState, useEffect, useCallback } from "react";
 import { LayoutDashboard, Plus, FileText, Upload, Clock, CheckCircle2, XCircle, AlertTriangle, BookOpen, HelpCircle, ArrowRight } from "lucide-react";
 import { GRIEVANCE_TYPES, STAGE_META } from "../constants";
@@ -222,7 +223,7 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
         )
       )}
 
-      {tab === "list" && !loading && !loadError && pageCount > 1 && <div className="student-pagination"><button className="btn btn-sm" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</button><span>Page {currentPage + 1} of {pageCount}</span><button className="btn btn-sm" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</button></div>}
+      {tab === "list" && !loading && !loadError && pageCount > 1 && <div className="student-pagination"><Pagination page={currentPage} count={pageCount} onChange={setPage}/></div>}
       {selected && <GrievanceDetailModal grievance={selected} onClose={() => setSelected(null)} actor={null} canReject={false} onAct={() => {}} />}
     </div>
   );
