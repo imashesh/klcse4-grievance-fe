@@ -56,7 +56,7 @@ function CaseFileTracker({ grievance }) {
   );
 }
 
-export default function GrievanceDetailModal({ grievance, onClose, actor, canReject, onAct }) {
+export default function GrievanceDetailModal({ grievance, onClose, actor, canReject, onAct, initialDecision = null }) {
   const [remarks, setRemarks] = useState("");
   const [busy, setBusy] = useState(false);
   async function decide(action) {
@@ -142,11 +142,11 @@ export default function GrievanceDetailModal({ grievance, onClose, actor, canRej
 
           {canActOnIt && (
             <div className="action-box">
-              <h4>Your decision — {STAGE_META[actor.stage]?.label}</h4>
-              <textarea placeholder="Enter your remarks (required)…" value={remarks} onChange={e => setRemarks(e.target.value)} />
+              <h4>{initialDecision === "approved" ? "Forward grievance" : initialDecision === "resolved" ? "Resolve grievance" : "Your decision"} — {STAGE_META[actor.stage]?.label}</h4>
+              <textarea autoFocus={!!initialDecision} disabled={busy} placeholder="Enter your remarks (required)…" value={remarks} onChange={e => setRemarks(e.target.value)} />
               <div className="action-btns">
-                {actor.stage !== "hod" && <button className="btn btn-brass" disabled={busy || !remarks.trim()} onClick={() => decide("approved")}>Forward to {STAGE_META[STAGE_ORDER[STAGE_ORDER.indexOf(actor.stage)+1]]?.label}</button>}
-                <button className="btn btn-ghost" disabled={busy || !remarks.trim()} onClick={() => decide("resolved")}><CheckCircle2 size={15}/> Resolve</button>
+                {actor.stage !== "hod" && initialDecision !== "resolved" && <button className="btn btn-brass" disabled={busy || !remarks.trim()} onClick={() => decide("approved")}>Forward to {STAGE_META[STAGE_ORDER[STAGE_ORDER.indexOf(actor.stage)+1]]?.label}</button>}
+                {initialDecision !== "approved" && <button className="btn btn-ghost" disabled={busy || !remarks.trim()} onClick={() => decide("resolved")}><CheckCircle2 size={15}/> Resolve</button>}
               </div>
             </div>
           )}
