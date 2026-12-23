@@ -72,7 +72,6 @@ function NewGrievanceForm({ user, onSubmitted }) {
 
   return (
     <div className="form-card" style={{maxWidth:"100%"}}>
-      <h3>File a new grievance</h3>
       <div className="field">
         <label>Grievance Type</label>
         <select value={type} onChange={e => setType(e.target.value)}>
