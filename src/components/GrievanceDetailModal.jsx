@@ -23,7 +23,7 @@ function CaseFileTracker({ grievance }) {
   for (const stage of STAGE_ORDER) {
     const entry = history.find(h => h.stage === stage);
     if (entry) {
-      if (entry.action === "approved") display[stage] = { cls: "done", text: "Approved" };
+      if (entry.action === "approved") display[stage] = { cls: "done", text: "Forwarded" };
       else if (entry.action === "resolved") { display[stage] = { cls: "done", text: "Resolved here" }; terminal = true; }
       else if (entry.action === "rejected") { display[stage] = { cls: "rejected", text: "Rejected" }; terminal = true; }
     } else if (!terminal && grievance.currentStage === stage && grievance.status === "Pending") {
@@ -41,7 +41,7 @@ function CaseFileTracker({ grievance }) {
       {STAGE_ORDER.map(stage => {
         const meta = STAGE_META[stage];
         const Icon = STAGE_ICONS[stage];
-        const { cls, text } = display[stage];
+        const { cls, text } = display[stage] || { cls: "", text: "Recorded" };
         return (
           <div key={stage} className={`folder-tab ${cls}`}>
             <div className="stage-icon-wrap">
@@ -58,6 +58,12 @@ function CaseFileTracker({ grievance }) {
 
 export default function GrievanceDetailModal({ grievance, onClose, actor, canReject, onAct }) {
   const [remarks, setRemarks] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function decide(action) {
+    if (busy || !remarks.trim()) return;
+    setBusy(true);
+    try { if (await onAct(grievance.id, action, remarks.trim())) onClose(); } finally { setBusy(false); }
+  }
   const canActOnIt = actor && grievance.currentStage === actor.stage && grievance.status === "Pending";
   const history = grievance.history || [];
 
@@ -126,7 +132,7 @@ export default function GrievanceDetailModal({ grievance, onClose, actor, canRej
                     <span className="h-when">{fmtDate(h.timestamp)}</span>
                   </div>
                   <div className="h-remarks">
-                    {h.action === "rejected" ? "Rejected: " : h.action === "resolved" ? "Marked resolved: " : "Approved: "}
+                    {h.action === "rejected" ? "Rejected: " : h.action === "resolved" ? "Marked resolved: " : "Forwarded: "}
                     {h.remarks}
                   </div>
                 </div>
@@ -139,25 +145,8 @@ export default function GrievanceDetailModal({ grievance, onClose, actor, canRej
               <h4>Your decision — {STAGE_META[actor.stage]?.label}</h4>
               <textarea placeholder="Enter your remarks (required)…" value={remarks} onChange={e => setRemarks(e.target.value)} />
               <div className="action-btns">
-                {actor.stage === "hod" ? (
-                  <button className="btn btn-brass" disabled={!remarks.trim()} onClick={() => { onAct(grievance.id, "approved", remarks.trim()); onClose(); }}>
-                    <CheckCircle2 size={15}/> Approve &amp; Resolve
-                  </button>
-                ) : (
-                  <>
-                    <button className="btn btn-brass" disabled={!remarks.trim()} onClick={() => { onAct(grievance.id, "approved", remarks.trim()); onClose(); }}>
-                      <CheckCircle2 size={15}/> Approve &amp; Forward
-                    </button>
-                    <button className="btn btn-ghost" disabled={!remarks.trim()} onClick={() => { onAct(grievance.id, "resolved", remarks.trim()); onClose(); }}>
-                      Resolve Here
-                    </button>
-                  </>
-                )}
-                {canReject && (
-                  <button className="btn btn-maroon" disabled={!remarks.trim()} onClick={() => { onAct(grievance.id, "rejected", remarks.trim()); onClose(); }}>
-                    <XCircle size={15}/> Reject
-                  </button>
-                )}
+                {actor.stage !== "hod" && <button className="btn btn-brass" disabled={busy || !remarks.trim()} onClick={() => decide("approved")}>Forward to {STAGE_META[STAGE_ORDER[STAGE_ORDER.indexOf(actor.stage)+1]]?.label}</button>}
+                <button className="btn btn-ghost" disabled={busy || !remarks.trim()} onClick={() => decide("resolved")}><CheckCircle2 size={15}/> Resolve</button>
               </div>
             </div>
           )}
