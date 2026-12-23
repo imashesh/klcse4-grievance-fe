@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ShieldCheck } from "lucide-react";
-import { login as loginAPI } from "./api";
+import { login as loginAPI, logout as logoutAPI } from "./api";
 import useHashRouter from "./hooks/useHashRouter";
 import LoginScreen from "./components/LoginScreen";
 import Shell from "./components/Shell";
@@ -10,7 +10,7 @@ const STORAGE_KEY = "kl_grievance_user";
 function getSavedUser() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) { const user = JSON.parse(raw); return user?.accessToken ? user : null; }
   } catch { /* ignore corrupt data */ }
   return null;
 }
@@ -52,6 +52,7 @@ export default function App() {
     try {
       const user = await loginAPI(id, password);
       setLoginError("");
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
       setCurrentUser(user);
       navigate("/dashboard");
     } catch (err) {
@@ -61,6 +62,7 @@ export default function App() {
   }
 
   function handleLogout() {
+    void logoutAPI().catch(() => {});
     setCurrentUser(null);
     navigate("/login");
   }
