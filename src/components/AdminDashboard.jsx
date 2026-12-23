@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Search, Plus, Users, FileText, Pencil, Trash2, X, Check, BarChart3, ClipboardList, CheckCircle2, XCircle, Clock, TrendingUp } from "lucide-react";
+import { Search, Plus, Users, FileText, Pencil, Trash2, X, Check, BarChart3, ClipboardList, CheckCircle2, XCircle, Clock, TrendingUp, Download } from "lucide-react";
 import { BATCHES, CATEGORIES, STAGE_META } from "../constants";
 import { getUsers, getUserStats, getGrievanceStats, getAllGrievances, permanentlyDeleteGrievance, addUser as addUserAPI, bulkAddUsers as bulkAPI, updateUser as updateUserAPI, deleteUser as deleteUserAPI } from "../api";
 import StatusBadge from "./StatusBadge";
@@ -536,7 +536,7 @@ export default function AdminDashboard({ user, showToast, tab = "overview", navi
 
   return (
     <div className="container dashboard-page admin-page">
-      <div className="page-head dashboard-hero">
+      <div className="page-head dashboard-hero" style={{background:"#15334b"}}>
         <div className="dashboard-eyebrow">GRIEVANCE MANAGEMENT / ADMIN</div>
         <div className="dashboard-hero-content">
           <h1>Admin Dashboard</h1>
@@ -547,51 +547,11 @@ export default function AdminDashboard({ user, showToast, tab = "overview", navi
       {tab === "overview" && (
         <div className="dashboard-overview">
           <div className="stat-row">
-            {[[gStats.total,"Total Grievances","blue",FileText],[gStats.pending,"Pending","amber",Clock],[gStats.resolved,"Resolved","green",CheckCircle2],[userStats.student,"Registered Students","blue",Users]].map(([count,label,color,Icon])=><div key={label} className={`stat-card stat-card-accent-${color}`}><div className="stat-card-icon"><Icon size={18}/></div><div><div className="num">{count ?? 0}</div><div className="lbl">{label}</div></div></div>)}
+            {[[gStats.total,"Total Grievances","blue",FileText],[gStats.pending,"Pending","amber",Clock],[gStats.resolved,"Resolved","green",CheckCircle2],[userStats.student,"Registered Students","white",Users]].map(([count,label,color,Icon])=><div key={label} className={`stat-card stat-card-accent-${color}`} style={{background:({blue:"#e2edf9",amber:"#fff2d9",green:"#e0f2e7",white:"#ffffff"})[color],border:"1px solid #dce4ec"}}><div className="stat-card-icon"><Icon size={18}/></div><div><div className="num">{count ?? "—"}</div><div className="lbl">{label}</div></div></div>)}
           </div>
           <div className="section-label">Admin Controls</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:16,marginBottom:24}}>
-            {[["downloads","Download Grievances","Reports by batch, category and status"],["delete","Delete Grievances","Closed grievances only"],["users","User Management","Manage department accounts"],["audit","Deletion Audit History","Review permanent deletion records"]].map(([key,label,desc])=><button key={key} className="insight-card" style={{textAlign:"left",cursor:"pointer",padding:20,background:({downloads:"#e2edf9",delete:"#fff2d9",users:"#e0f2e7",audit:"#ffffff"})[key],color:"#15334b",border:"1px solid #dce4ec",borderRadius:10}} onClick={()=>setTab(key)}><strong>{label}</strong><p>{desc}</p></button>)}
-          </div>
-          <div className="admin-insights-row">
-            <div className="insight-card">
-              <div className="insight-header"><TrendingUp size={16}/><span>Quick Insights</span></div>
-              <div className="insight-stats">
-                <div className="insight-stat">
-                  <span className="insight-num">{totalUsers}</span>
-                  <span className="insight-label">Total Users</span>
-                </div>
-                <div className="insight-stat">
-                  <span className="insight-num">{gStats.total ? Math.round(((gStats.resolved || 0) / gStats.total) * 100) : 0}%</span>
-                  <span className="insight-label">Resolution Rate</span>
-                </div>
-                <div className="insight-stat">
-                  <span className="insight-num">{gStats.total ? Math.round(((gStats.rejected || 0) / gStats.total) * 100) : 0}%</span>
-                  <span className="insight-label">Rejection Rate</span>
-                </div>
-              </div>
-            </div>
-            <div className="insight-card">
-              <div className="insight-header"><ClipboardList size={16}/><span>Recent Grievances</span></div>
-              {recentGrievances.length === 0 ? (
-                <p style={{fontSize: 13, color: "var(--slate)", padding: "12px 0"}}>No grievances filed yet.</p>
-              ) : (
-                <div className="recent-list">
-                  {recentGrievances.map(g => (
-                    <div key={g.id} className="recent-item" onClick={() => setSelectedGrievance(g)}>
-                      <div className="recent-item-left">
-                        <span className="recent-ref">{g.refNo}</span>
-                        <span className="recent-type">{g.typeLabel}</span>
-                      </div>
-                      <div className="recent-item-right">
-                        <StatusBadge status={g.status} />
-                        <span className="recent-date">{fmtDate(g.createdAt)}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            {[["downloads","Download Grievances","Reports by batch, category and status",Download],["delete","Delete Grievances","Closed grievances only",Trash2],["users","User Management","Manage department accounts",Users],["audit","Deletion Audit History","Review permanent deletion records",ClipboardList]].map(([key,label,desc,Icon])=><button key={key} className="insight-card" style={{textAlign:"left",cursor:"pointer",padding:20,background:({downloads:"#e2edf9",delete:"#fff2d9",users:"#e0f2e7",audit:"#ffffff"})[key],color:"#15334b",border:"1px solid #dce4ec",borderRadius:10}} onClick={()=>setTab(key)}><Icon size={24} style={{display:"block",marginBottom:12}}/><strong>{label}</strong><p style={{marginTop:8,color:"#475569"}}>{desc}</p></button>)}
           </div>
           {selectedGrievance && <GrievanceDetailModal grievance={selectedGrievance} onClose={() => setSelectedGrievance(null)} actor={null} canReject={false} onAct={() => {}} />}
         </div>
