@@ -1985,3 +1985,8 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .approver-page .review-case-category{padding:4px 7px}
 .approver-page .review-case-card .g-card-top{flex-wrap:wrap;gap:6px}
 @media(min-width:1250px){.approver-page .dashboard-grievance-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.approver-page .review-metrics{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+
+/* Shared sign-in typography */
+.grv-login-form label,.login-form .field label{font-size:16px!important;font-weight:600;line-height:1.4}
+.grv-login-form input,.login-form input{font-size:16px!important}
+.grv-login-form button[type="submit"],.login-form button[type="submit"]{font-size:16px!important;font-weight:600}
