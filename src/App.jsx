@@ -17,12 +17,25 @@ function getSavedUser() {
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(getSavedUser);
+  const [checkingSession, setCheckingSession] = useState(() => Boolean(getSavedUser()));
   const [loginError, setLoginError] = useState("");
   const [toast, setToast] = useState(null);
 
   // Determine default path based on whether user is logged in
   const defaultPath = currentUser ? "/dashboard" : "/login";
   const { path, navigate, replace } = useHashRouter(defaultPath);
+
+  useEffect(() => {
+    const saved = getSavedUser();
+    if (!saved) return;
+    let active = true;
+    fetch("https://klgreviancebackend-production.up.railway.app/api/auth/me", {headers:{Authorization:`Bearer ${saved.accessToken}`},cache:"no-store"})
+      .then(async response => { if (!response.ok) throw new Error("Session verification failed"); return response.json(); })
+      .then(profile => {if(active){localStorage.setItem(STORAGE_KEY,JSON.stringify(profile));setCurrentUser(profile);}})
+      .catch(() => {if(active){localStorage.removeItem(STORAGE_KEY);setCurrentUser(null);setLoginError("Please sign in again to refresh your session and role permissions.");}})
+      .finally(() => {if(active)setCheckingSession(false);});
+    return () => {active=false;};
+  }, []);
 
   // Keep localStorage in sync with currentUser
   useEffect(() => {
@@ -66,6 +79,8 @@ export default function App() {
     setCurrentUser(null);
     navigate("/login");
   }
+
+  if (checkingSession) return <main style={{padding:32,textAlign:"center"}}>Verifying your session and workspace permissions…</main>;
 
   // --- Routing logic ---
   // Not logged in: always show the sign-in page directly.
