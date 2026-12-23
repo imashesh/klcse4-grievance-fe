@@ -481,7 +481,7 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
                 <span className="g-ref">{g.refNo}</span>
                 <div style={{display:"flex", gap:10, alignItems:"center"}}>
                   <StatusBadge status={g.status} />
-                  {(g.status === "Resolved" || g.status === "Rejected") && (
+                  {closedOnly && (g.status === "Resolved" || g.status === "Rejected") && (
                     <button type="button" className="btn btn-ghost" aria-label={`Permanently delete ${g.refNo}`} title="Permanently delete closed grievance"
                       style={{display:"inline-flex", alignItems:"center", gap:6, padding:"7px 10px", border:"1px solid #b42318", color:"#b42318", fontSize:12, fontWeight:700, cursor:"pointer", flexShrink:0}}
                       onClick={e => { e.stopPropagation(); setDeletingGrievance(g); }}>
@@ -512,8 +512,8 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
 }
 
 // ---- Admin Dashboard ----
-export default function AdminDashboard({ user, showToast }) {
-  const [tab, setTab] = useState("overview");
+export default function AdminDashboard({ user, showToast, tab = "overview", navigate }) {
+  const setTab = view => navigate(view === "overview" ? "/dashboard" : `/dashboard/${view}`);
   const [userStats, setUserStats] = useState({});
   const [gStats, setGStats] = useState({});
   const [recentGrievances, setRecentGrievances] = useState([]);
@@ -544,19 +544,13 @@ export default function AdminDashboard({ user, showToast }) {
         </div>
       </div>
 
-      <div className="tabs dashboard-tabs" role="group" aria-label="Admin sections">
-        <button className={`tab ${tab === "overview" ? "active" : ""}`} onClick={() => setTab("overview")}><BarChart3 size={14} style={{marginRight:6}}/> Overview</button>
-        <button className={`tab ${tab === "users" ? "active" : ""}`} onClick={() => setTab("users")}><Users size={14} style={{marginRight:6}}/> Manage Users</button>
-        <button className={`tab ${tab === "register" ? "active" : ""}`} onClick={() => setTab("register")}><ClipboardList size={14} style={{marginRight:6}}/> Full Register</button>
-      </div>
-
       {tab === "overview" && (
         <div className="dashboard-overview">
           <div className="stat-row">
             {[[gStats.total,"Total Grievances","blue",FileText],[gStats.pending,"Pending","amber",Clock],[gStats.resolved,"Resolved","green",CheckCircle2],[userStats.student,"Registered Students","blue",Users]].map(([count,label,color,Icon])=><div key={label} className={`stat-card stat-card-accent-${color}`}><div className="stat-card-icon"><Icon size={18}/></div><div><div className="num">{count ?? 0}</div><div className="lbl">{label}</div></div></div>)}
           </div>
           <div className="section-label">Admin Controls</div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16,marginBottom:24}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:16,marginBottom:24}}>
             {[["downloads","Download Grievances","Reports by batch, category and status"],["delete","Delete Grievances","Closed grievances only"],["users","User Management","Manage department accounts"],["audit","Deletion Audit History","Review permanent deletion records"]].map(([key,label,desc])=><button key={key} className="insight-card" style={{textAlign:"left",cursor:"pointer",padding:20}} onClick={()=>setTab(key)}><strong>{label}</strong><p>{desc}</p></button>)}
           </div>
           <div className="admin-insights-row">
