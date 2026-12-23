@@ -6,11 +6,11 @@ import ApproverDashboard from "./ApproverDashboard";
 import AdminDashboard from "./AdminDashboard";
 
 export default function Shell({ currentUser, onLogout, showToast, navigate, currentPath }) {
-  const [workspace, setWorkspace] = useState("deputy_hod");
+  const [workspace, setWorkspace] = useState("admin");
   // The server re-verifies account credentials and the deletion key before any deletion.
   // Do not hide the control because a previously saved login profile lacks adminAccess.
   const isDualRole = String(currentUser.loginId).trim() === "4868" && (currentUser.role === "deputy_hod" || currentUser.role === "admin");
-  const hasAdminAccess = currentUser.role === "admin" || isDualRole;
+  const hasAdminAccess = isDualRole;
   const hasDeputyAccess = currentUser.role === "deputy_hod" || (isDualRole && currentUser.deputyHodProfile?.role === "deputy_hod");
   const deputyUser = currentUser.role === "deputy_hod" ? currentUser : currentUser.deputyHodProfile;
   const showBoth = hasAdminAccess && hasDeputyAccess;
@@ -32,7 +32,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
           <div className="who">
             <b>{currentUser.name}</b>
             <span>
-              {ROLE_LABELS[currentUser.role]}
+              {isDualRole ? "Admin · Deputy HOD" : ROLE_LABELS[currentUser.role]}
               {currentUser.batch ? ` · ${currentUser.batch}` : ""}
               {currentUser.categories ? ` · ${currentUser.categories}` : ""}
             </span>
@@ -52,11 +52,11 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
               {path:"/dashboard/new", label:"File New Grievance", Icon:Plus}
             ].map(({path,label,Icon}) => <button key={path} className={`reference-sidebar-link ${currentPath === path ? "active" : ""}`} aria-current={currentPath === path ? "page" : undefined} onClick={() => navigate(path)}><Icon size={17}/>{label}</button>)}
           </> : showBoth ? <>
-            <button className={`reference-sidebar-link ${workspace === "deputy_hod" ? "active" : ""}`} onClick={() => setWorkspace("deputy_hod")}><LayoutDashboard size={17}/> Deputy HOD</button>
-            <button className={`reference-sidebar-link ${workspace === "admin" ? "active" : ""}`} onClick={() => setWorkspace("admin")}><ShieldCheck size={17}/> Administration</button>
+            <button className={`reference-sidebar-link ${workspace === "admin" ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate("/dashboard");}}><ShieldCheck size={17}/> Admin</button>
+            <button className={`reference-sidebar-link ${workspace === "deputy_hod" ? "active" : ""}`} onClick={() => {setWorkspace("deputy_hod");navigate("/dashboard");}}><LayoutDashboard size={17}/> Deputy HOD</button>
           </> : reviewRole ? null : <div className="reference-sidebar-link active"><LayoutDashboard size={17}/> {ROLE_LABELS[currentUser.role] || "Dashboard"}</div>}
           {reviewVisible && <>
-            {[[ "home","Dashboard",LayoutDashboard],["scope","All Grievances",Inbox],["pending","Pending Action",Clock],["forwarded","Forwarded Grievances",ArrowRight],["resolved","Resolved Grievances",CheckCircle2],...(isDualRole ? [["closed","Closed Grievances",Trash2]] : [])].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${reviewView === view ? "active" : ""}`} aria-current={reviewView === view ? "page" : undefined} onClick={() => navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`)}><Icon size={17}/>{label}</button>)}
+            {[[ "home","Dashboard",LayoutDashboard],["scope","All Grievances",Inbox],["pending","Pending Action",Clock],["forwarded","Forwarded Grievances",ArrowRight],["resolved","Resolved Grievances",CheckCircle2]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${reviewView === view ? "active" : ""}`} aria-current={reviewView === view ? "page" : undefined} onClick={() => navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`)}><Icon size={17}/>{label}</button>)}
           </>}
           {!reviewVisible && currentUser.role !== "student" && (
           <div className="reference-sidebar-profile"><span><UserRound size={18}/></span><div><strong>{currentUser.name}</strong><small>ID: {currentUser.loginId}</small></div><button type="button" onClick={onLogout} title="Sign out" aria-label="Sign out"><LogOut size={16}/></button></div>
@@ -73,7 +73,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
         <ApproverDashboard user={currentUser} stage="coordinator" canReject={false} showToast={showToast} view={reviewView} navigate={navigate} />
       )}
       {hasDeputyAccess && (!showBoth || workspace === "deputy_hod") && (
-        <ApproverDashboard user={deputyUser} stage="deputy_hod" canReject={true} showToast={showToast} canPermanentlyDelete={isDualRole} view={reviewView} navigate={navigate} />
+        <ApproverDashboard user={deputyUser} stage="deputy_hod" canReject={true} showToast={showToast} canPermanentlyDelete={false} view={reviewView} navigate={navigate} />
       )}
       {currentUser.role === "hod" && (
         <ApproverDashboard user={currentUser} stage="hod" canReject={true} showToast={showToast} view={reviewView} navigate={navigate} />
