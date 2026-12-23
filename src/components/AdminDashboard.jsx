@@ -235,9 +235,9 @@ function UserAddPanel({ role, onAdded, showToast }) {
   }
 
   return (
-    <div className="form-card form-card-stable">
+    <div className="form-card form-card-stable compact-user-add">
       <h3>Add {role === "hod" ? "HOD" : role === "deputy_hod" ? "Deputy HOD" : role.charAt(0).toUpperCase() + role.slice(1)}</h3>
-      <div>
+      <div className="compact-user-fields">
         <div className="field"><label>Login ID</label><input value={id} onChange={e => setId(e.target.value)} placeholder={role === "student" ? "e.g. 2500030001" : "e.g. 8145"} /></div>
         <div className="field"><label>Full Name</label><input value={name} onChange={e => setName(e.target.value)} placeholder="Full name" /></div>
         <div className="field"><label>Password (optional — defaults to their own ID)</label><input value={password} onChange={e => setPassword(e.target.value)} placeholder="Defaults to ID" /></div>
@@ -263,17 +263,17 @@ function UserAddPanel({ role, onAdded, showToast }) {
             <input value={facultyId} onChange={e => setFacultyId(e.target.value)} placeholder="e.g. 5849" />
           </div>
         )}
-        <button className="btn btn-brass" type="button" onClick={submitSingle}><Plus size={15}/> Add Account</button>
+        <button className="btn btn-brass compact-add-submit" type="button" onClick={submitSingle}><Plus size={15}/> Add Account</button>
       </div>
 
       {bulkEnabled && (
-        <div style={{marginTop: 26, paddingTop: 20, borderTop: "1px dashed var(--paper-line)"}}>
+        <div className="compact-bulk-add">
           <h3 style={{marginBottom:8}}>Bulk add {role === "student" ? "students" : "faculty"}</h3>
           <p style={{fontSize:12.5, color:"var(--slate)", marginBottom:12}}>
             One per line: <span style={{fontFamily:"var(--font-mono)"}}>{role === "student" ? "id, name, facultyId, password" : "id, name, password"}</span>
             {role === "student" && " — batch is derived automatically from the ID prefix."}
           </p>
-          <textarea className="wide" placeholder={role === "student" ? "2500030999, Priya Nair, 5849\n2500031000, Karthik R, 5849" : "8888, Dr. New Faculty, 8888"} value={bulkText} onChange={e => setBulkText(e.target.value)} />
+          <textarea className="wide" rows={3} placeholder={role === "student" ? "2500030999, Priya Nair, 5849\n2500031000, Karthik R, 5849" : "8888, Dr. New Faculty, 8888"} value={bulkText} onChange={e => setBulkText(e.target.value)} />
           <button className="btn btn-ghost btn-sm" style={{marginTop:10}} onClick={submitBulk}><Users size={14}/> Bulk Add</button>
         </div>
       )}
