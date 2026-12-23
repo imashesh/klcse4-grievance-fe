@@ -2,6 +2,14 @@ import axios from 'axios';
 
 const api = axios.create({ baseURL: 'https://klgreviancebackend-production.up.railway.app/api' });
 
+api.interceptors.request.use(config => {
+  try {
+    const user = JSON.parse(localStorage.getItem("kl_grievance_user") || "null");
+    if (user?.accessToken) config.headers.Authorization = `Bearer ${user.accessToken}`;
+  } catch {}
+  return config;
+});
+
 export async function login(loginId, password) {
   const res = await api.post('/auth/login', { loginId, password });
   return res.data;
