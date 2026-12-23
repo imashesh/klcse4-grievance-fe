@@ -2051,3 +2051,14 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .reference-shell .dual-role-sidebar .reference-sidebar-link.workspace-heading,.reference-shell .dual-role-sidebar .reference-sidebar-link.workspace-heading.active{font-weight:800!important;}
 
 .admin-grid{align-items:stretch}.admin-grid>.compact-user-add{align-self:stretch;min-height:0;display:flex;flex-direction:column;gap:8px;padding:14px}.compact-user-add h3{margin:0 0 4px}.compact-user-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact-user-fields .field{margin:0;min-width:0}.compact-user-fields .field label{margin-bottom:4px}.compact-user-fields .field input,.compact-user-fields .field select{width:100%;min-width:0;padding:7px 9px}.compact-add-submit{grid-column:1/-1;justify-self:start}.compact-bulk-add{margin-top:auto;padding-top:10px;border-top:1px dashed var(--paper-line)}.compact-bulk-add p{margin-bottom:6px!important}.compact-bulk-add textarea.wide{min-height:70px;height:76px;resize:vertical}.compact-bulk-add .btn{margin-top:6px!important}@media(max-width:1050px){.compact-user-fields{grid-template-columns:1fr}}
+
+.admin-page .review-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:24px 28px;margin-bottom:24px;border-radius:15px;background:linear-gradient(115deg,#122b4b,#28547a);color:#fff}
+.admin-page .review-hero>div{flex:1;min-width:180px}
+.admin-page .review-hero-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:13px;background:#ffffff18;color:#f3d28e}
+.admin-page .review-kicker{font-size:11px;letter-spacing:.12em;color:#f3d28e;font-weight:700}
+.admin-page .review-hero h1{font-size:28px;line-height:1.2;color:white;margin:4px 0 6px}
+.admin-page .review-hero p{font-size:16px;color:#e2ebf6;margin:0}
+.admin-page .review-hero{background:#15334b;padding:18px 22px;gap:12px;border-radius:12px;margin-bottom:18px}
+.admin-page .review-hero-icon{background:transparent;width:34px;height:34px;align-self:flex-start;margin-top:5px}
+.admin-page .review-hero h1{font-size:26px}
+.admin-page .review-hero h1{font-size:24px!important}.admin-page .review-hero p{font-size:16px!important}
