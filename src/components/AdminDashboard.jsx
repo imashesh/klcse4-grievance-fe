@@ -120,21 +120,27 @@ function DeleteConfirmModal({ user, onClose, onConfirm }) {
 // ---- User Table ----
 function UserTable({ users, role, onEdit, onDelete }) {
   const [q, setQ] = useState("");
+  const [page,setPage]=useState(0);
+  const [size,setSize]=useState(10);
+  const [batch,setBatch]=useState("All");
+  const scoped=users.filter(u=>role!=="student"||batch==="All"||u.batch===batch);
   const filtered = q.trim()
-    ? users.filter(u => u.loginId.toLowerCase().includes(q.toLowerCase()) || u.name.toLowerCase().includes(q.toLowerCase()))
-    : users;
-  const showAll = q.trim().length > 0 || users.length <= 150;
-  const visible = showAll ? filtered : filtered.slice(0, 150);
+    ? scoped.filter(u => u.loginId.toLowerCase().includes(q.toLowerCase()) || u.name.toLowerCase().includes(q.toLowerCase()))
+    : scoped;
+  const pages=Math.max(1,Math.ceil(filtered.length/size));
+  const current=Math.min(page,pages-1);
+  const visible=filtered.slice(current*size,(current+1)*size);
 
   return (
     <div className="table-stable-wrap">
-      {users.length > 20 && (
+      {(
         <div style={{position:"relative", marginBottom: 10}}>
           <Search size={13} style={{position:"absolute", left:10, top:11, color:"var(--slate-light)"}}/>
           <input style={{width:"100%", padding:"8px 10px 8px 30px", border:"1px solid var(--paper-line)", borderRadius:3, fontSize:13, background:"#fff"}}
-            placeholder="Search by ID or name…" value={q} onChange={e => setQ(e.target.value)} />
+            placeholder="Search by ID or name…" value={q} onChange={e => {setQ(e.target.value);setPage(0);}} />
         </div>
       )}
+      <div className="premium-register-pagination" style={{justifyContent:"space-between",marginBottom:12}}>{role==="student" && <label>Batch <select value={batch} onChange={e=>{setBatch(e.target.value);setPage(0);}}>{["All",...BATCHES].map(b=><option key={b}>{b}</option>)}</select></label>}<label>Rows per page <select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(0);}}>{[10,20,50].map(n=><option key={n}>{n}</option>)}</select></label></div>
       <div className="table-scroll-wrap">
         <table className="user-table">
           <thead>
@@ -167,9 +173,7 @@ function UserTable({ users, role, onEdit, onDelete }) {
           </tbody>
         </table>
       </div>
-      <p style={{fontSize:11.5, color:"var(--slate-light)", marginTop:8}}>
-        {filtered.length} account(s){q.trim() ? " matching search" : " on record"}{!showAll ? ` — showing first 150` : ""}.
-      </p>
+      <div className="premium-register-pagination"><span style={{marginRight:"auto"}}>{filtered.length?current*size+1:0}–{Math.min((current+1)*size,filtered.length)} of {filtered.length} accounts</span><button className="btn btn-sm" disabled={current===0} onClick={()=>setPage(current-1)}>Previous</button><span>Page {current+1} of {pages}</span><button className="btn btn-sm" disabled={current+1>=pages} onClick={()=>setPage(current+1)}>Next</button></div>
     </div>
   );
 }
@@ -327,7 +331,7 @@ function UserManagement({ showToast }) {
         ))}
       </div>
       <div className="admin-grid">
-        {loading ? <div className="table-stable-wrap" style={{padding:20, color:"var(--slate)"}}>Loading…</div> : <UserTable users={users} role={role} onEdit={setEditingUser} onDelete={setDeletingUser} />}
+        {loading ? <div className="table-stable-wrap" style={{padding:20, color:"var(--slate)"}}>Loading…</div> : <UserTable key={role} users={users} role={role} onEdit={setEditingUser} onDelete={setDeletingUser} />}
         <UserAddPanel role={role} onAdded={load} showToast={showToast} />
       </div>
       {editingUser && (
