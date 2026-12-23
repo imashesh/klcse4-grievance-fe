@@ -268,7 +268,7 @@ function UserAddPanel({ role, onAdded, showToast }) {
 
       {bulkEnabled && (
         <div className="compact-bulk-add">
-          <h3 style={{marginBottom:8}}>Bulk add {role === "student" ? "students" : "faculty"}</h3>
+          <h3 style={{marginBottom:8}}>Bulk Add {role === "student" ? "Students" : "Faculty"}</h3>
           <p style={{fontSize:12.5, color:"var(--slate)", marginBottom:12}}>
             One per line: <span style={{fontFamily:"var(--font-mono)"}}>{role === "student" ? "id, name, facultyId, password" : "id, name, password"}</span>
             {role === "student" && " — batch is derived automatically from the ID prefix."}
