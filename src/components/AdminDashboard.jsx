@@ -1,3 +1,4 @@
+import Pagination from "./Pagination";
 import GrievanceCard from "./GrievanceCard";
 import { useState, useEffect, useCallback } from "react";
 import { Search, Plus, Users, FileText, Pencil, Trash2, X, Check, BarChart3, ClipboardList, CheckCircle2, XCircle, Clock, TrendingUp, Download } from "lucide-react";
@@ -173,7 +174,7 @@ function UserTable({ users, role, onEdit, onDelete }) {
           </tbody>
         </table>
       </div>
-      <div className="premium-register-pagination"><span style={{marginRight:"auto"}}>{filtered.length?current*size+1:0}–{Math.min((current+1)*size,filtered.length)} of {filtered.length} accounts</span><button className="btn btn-sm" disabled={current===0} onClick={()=>setPage(current-1)}>Previous</button><span>Page {current+1} of {pages}</span><button className="btn btn-sm" disabled={current+1>=pages} onClick={()=>setPage(current+1)}>Next</button></div>
+      <div className="premium-register-pagination"><span style={{marginRight:"auto"}}>{filtered.length?current*size+1:0}–{Math.min((current+1)*size,filtered.length)} of {filtered.length} accounts</span><Pagination page={current} count={pages} onChange={setPage}/></div>
     </div>
   );
 }
@@ -489,7 +490,7 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
           {filtered.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(currentPage,currentPage+1).map(g => (
             <GrievanceCard key={g.id} g={g} administrative forwarded={g.status==="Pending" && (g.history||[]).some(h=>h.action==="approved")} onDetails={()=>setSelected(g)}>
               {closedOnly && ["Resolved","Rejected"].includes(g.status) && <button className="btn btn-ghost grievance-danger-action" onClick={()=>setDeletingGrievance(g)}><Trash2 size={15}/> Delete</button>}
-              {filtered.length>0 && <div className="premium-inline-pagination"><span>Showing {currentPage+1} of {filtered.length}</span><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button className="btn btn-sm" disabled={currentPage+1>=filtered.length} onClick={()=>setPage(currentPage+1)}>Next</button></div>}
+              {filtered.length>0 && <Pagination page={currentPage} count={filtered.length} onChange={setPage}/>}
             </GrievanceCard>
           ))}
         </div>
