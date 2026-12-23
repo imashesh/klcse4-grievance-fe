@@ -3,11 +3,12 @@ export const BATCHES = ["Y25", "Y24", "Y23"];
 export const GRIEVANCE_TYPES = [
   { key: "REG", label: "Registration Issue", category: "Academics" },
   { key: "TT", label: "Time Table Issue", category: "Academics" },
-  { key: "EXM", label: "Examinations", category: "Academics" },
-  { key: "EVL", label: "Evaluations", category: "Evaluations" },
-  { key: "DSC", label: "Discipline Issue", category: "Student Affairs" },
-  { key: "CRT", label: "CRT Training", category: "Placements" },
-  { key: "FDB", label: "Course Feedback", category: "Academics" },
+  { key: "FDB", label: "Course Feedback Issue", category: "Academics" },
+  { key: "INF", label: "Classroom/Lab Infrastructure Issue", category: "Student Affairs" },
+  { key: "EXM", label: "Examinations & Evaluation Issue", category: "Academics" },
+  { key: "CERT", label: "Certification Course Issue", category: "Academics" },
+  { key: "CRT", label: "CRT Training Feedback Issue", category: "Placements" },
+  { key: "GRD", label: "Gradesheet Issue", category: "Student Affairs" },
 ];
 
 export const CATEGORIES = ["Academics", "Evaluations", "Student Affairs", "Placements"];
