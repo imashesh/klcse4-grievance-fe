@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { ClipboardList, Clock, CheckCircle2, Inbox, AlertTriangle, Trash2, LayoutDashboard, ArrowRight, RefreshCw } from "lucide-react";
+import { ClipboardList, Clock, CheckCircle2, Inbox, AlertTriangle, Trash2, LayoutDashboard, ArrowRight, RefreshCw, UserRound, CalendarDays, FileText } from "lucide-react";
 import { STAGE_META } from "../constants";
 import { getApproverQueue, getAllGrievances, actOnGrievance as actAPI } from "../api";
 import StatusBadge from "./StatusBadge";
@@ -112,7 +112,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
       ) : (
         <div className="g-list dashboard-grievance-list">
           {filtered.slice(currentPage*6,(currentPage+1)*6).map(g => (
-            <div className="g-card dashboard-grievance-card" key={g.id} onClick={() => {setDecision(null);setSelected(g);}}>
+            <div className={`g-card dashboard-grievance-card review-case-card ${g.status === "Pending" && g.currentStage === stage ? "review-case-actionable" : ""}`} key={g.id} onClick={() => {setDecision(null);setSelected(g);}}>
               <div className="g-card-top">
                 <span className="g-ref">{g.refNo}</span>
                 <div style={{display:"flex", gap:10, alignItems:"center", flexWrap:"wrap", justifyContent:"flex-end"}}>
@@ -128,11 +128,12 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
                   )}
                 </div>
               </div>
-              <div className="g-type">{g.typeLabel}</div>
-              <div className="g-desc">{g.description.slice(0, 140)}{g.description.length > 140 ? "…" : ""}</div>
+              <div className="review-case-category">{g.category || "Grievance"} · {g.status === "Pending" ? STAGE_META[g.currentStage]?.label || g.currentStage : "Closed"}</div>
+              <div className="g-type"><FileText size={19}/>{g.typeLabel}</div>
+              <div className="g-desc">{String(g.description || "").slice(0, 160)}{String(g.description || "").length > 160 ? "…" : ""}</div>
               <div className="g-meta">
-                <span>By {g.studentName} ({g.batch})</span>
-                <span>Filed {fmtDate(g.createdAt)}</span>
+                <div className="review-case-student"><span className="review-case-avatar"><UserRound size={19}/></span><div><strong>{g.studentName}</strong><small>{g.studentId} · {g.batch}</small></div></div>
+                <span className="review-case-date"><CalendarDays size={15}/> {fmtDate(g.createdAt)}</span>
               </div>
               <div className="review-card-actions">
                 <button className="btn btn-ghost" onClick={e => {e.stopPropagation();setDecision(null);setSelected(g);}}>View Details</button>
