@@ -20,6 +20,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
   const [allGrievances, setAllGrievances] = useState([]);
   const [closedGrievances, setClosedGrievances] = useState([]);
   const [selected, setSelected] = useState(null);
+  const [decision, setDecision] = useState(null);
   const [deletingGrievance, setDeletingGrievance] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -111,7 +112,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
       ) : (
         <div className="g-list dashboard-grievance-list">
           {filtered.slice(currentPage*6,(currentPage+1)*6).map(g => (
-            <div className="g-card dashboard-grievance-card" key={g.id} onClick={() => setSelected(g)}>
+            <div className="g-card dashboard-grievance-card" key={g.id} onClick={() => {setDecision(null);setSelected(g);}}>
               <div className="g-card-top">
                 <span className="g-ref">{g.refNo}</span>
                 <div style={{display:"flex", gap:10, alignItems:"center", flexWrap:"wrap", justifyContent:"flex-end"}}>
@@ -133,6 +134,14 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
                 <span>By {g.studentName} ({g.batch})</span>
                 <span>Filed {fmtDate(g.createdAt)}</span>
               </div>
+              <div className="review-card-actions">
+                <button className="btn btn-ghost" onClick={e => {e.stopPropagation();setDecision(null);setSelected(g);}}>View Details</button>
+                {g.status === "Pending" && g.currentStage === stage && <>
+                  {stage !== "hod" && <button className="btn review-forward" onClick={e => {e.stopPropagation();setDecision("approved");setSelected(g);}}>Forward <ArrowRight size={15}/></button>}
+                  <button className="btn review-resolve" onClick={e => {e.stopPropagation();setDecision("resolved");setSelected(g);}}>Resolve <CheckCircle2 size={15}/></button>
+                </>}
+                {g.status === "Pending" && g.currentStage !== stage && <span>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage}</span>}
+              </div>
             </div>
           ))}
         </div>
@@ -145,6 +154,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
           grievance={selected}
           onClose={() => setSelected(null)}
           actor={{ stage }}
+          initialDecision={decision}
           canReject={false}
           onAct={handleAct}
         />
