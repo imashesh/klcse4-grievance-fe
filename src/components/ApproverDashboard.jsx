@@ -59,7 +59,9 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
   const list = subtab === "forwarded" ? forwarded : subtab === "resolved" ? resolved : subtab === "pending" ? pending : subtab === "closed" ? closedGrievances : subtab === "scope" ? allGrievances : acted;
   const filtered = list.filter(g => [g.refNo,g.studentName,g.studentId,g.typeLabel,g.batch,g.status].some(v => String(v ?? "").toLowerCase().includes(search.trim().toLowerCase()))).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
   const counsellor = stage === "faculty";
-  const pageSize = counsellor ? 1 : 6;
+  const coordinator = stage === "coordinator";
+  const singleCard = counsellor || coordinator;
+  const pageSize = singleCard ? 1 : 6;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page,pageCount-1);
   useEffect(() => { if (page !== currentPage) setPage(currentPage); }, [page, currentPage]);
@@ -92,7 +94,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
   }
 
   return (
-    <div className={`container dashboard-page approver-page ${counsellor ? "counsellor-review" : ""}`}>
+    <div className={`container dashboard-page approver-page ${singleCard ? "counsellor-review" : ""}`}>
       <div className="review-hero">
         <span className="review-hero-icon"><LayoutDashboard size={26}/></span>
         <div><span className="review-kicker">GRIEVANCE REVIEW WORKSPACE</span><h1>{subtab === "home" ? `${counsellor ? "Counsellor" : STAGE_META[stage]?.label} Dashboard` : ({pending:"Pending Action",history:"Action History",scope:"All Grievances",forwarded:"Forwarded Grievances",resolved:"Resolved Grievances",closed:"Closed Grievances"})[subtab]}</h1><p>{user.name} · ID: {user.loginId}{user.batch ? ` · Batch: ${user.batch}` : ""}{stage === "faculty" ? " · Assigned students" : stage === "coordinator" ? " · Assigned batch" : " · All departmental grievances"}</p></div>
@@ -100,12 +102,12 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
       </div>
       {subtab === "home" && <>
         <div className="review-metrics">
-          {[["pending","Awaiting Your Action",pending.length,Clock,"amber","Cases currently awaiting your review"],["resolved","Resolved Grievances",resolved.length,CheckCircle2,"green","Resolved cases within your scope"],...(stage !== "faculty" ? [["scope","Total Grievances In Scope",allGrievances.length,Inbox,"blue","All grievances within your assigned scope"]] : []),...(stage !== "hod" ? [["forwarded","Forwarded Grievances",forwarded.length,ArrowRight,"blue",stage === "faculty" ? "Cases forwarded by you to next level" : "Cases forwarded by you"]] : [])].map(([v,label,count,Icon,color,desc]) => <button key={v} className={`review-metric review-${color}`} onClick={() => go(v)}><span className="review-metric-icon"><Icon size={24}/></span><strong>{metric(count)}</strong><b>{label}</b><small>{desc}</small><span className="review-metric-link">View grievances <ArrowRight size={16}/></span></button>)}
+          {[["pending","Awaiting Your Action",pending.length,Clock,"amber","Cases currently awaiting your review"],["resolved","Resolved Grievances",resolved.length,CheckCircle2,"green","Resolved cases within your scope"],...(!singleCard ? [["scope","Total Grievances In Scope",allGrievances.length,Inbox,"blue","All grievances within your assigned scope"]] : []),...(stage !== "hod" ? [["forwarded","Forwarded Grievances",forwarded.length,ArrowRight,"blue",singleCard ? "Cases forwarded by you to next level" : "Cases forwarded by you"]] : [])].map(([v,label,count,Icon,color,desc]) => <button key={v} className={`review-metric review-${color}`} onClick={() => go(v)}><span className="review-metric-icon"><Icon size={24}/></span><strong>{metric(count)}</strong><b>{label}</b><small>{desc}</small><span className="review-metric-link">View grievances <ArrowRight size={16}/></span></button>)}
         </div>
         {loadError && <p role="alert">Unable to load review statistics. Please refresh.</p>}
       </>}
       {subtab !== "home" && <>
-      <div className="review-toolbar"><input aria-label="Search grievances" placeholder="Search reference, student, batch or grievance type" value={search} onChange={e => {setSearch(e.target.value);setPage(0);}}/><span>{loading || loadError ? "—" : filtered.length} grievances</span>{counsellor && !loading && !loadError && filtered.length > 0 && <span>Showing {currentPage+1} of {filtered.length}</span>}</div>
+      <div className="review-toolbar"><input aria-label="Search grievances" placeholder="Search reference, student, batch or grievance type" value={search} onChange={e => {setSearch(e.target.value);setPage(0);}}/><span>{loading || loadError ? "—" : filtered.length} grievances</span>{singleCard && !loading && !loadError && filtered.length > 0 && <span>Showing {currentPage+1} of {filtered.length}</span>}</div>
       {loading ? (
         <div className="empty-state"><p>Loading…</p></div>
       ) : loadError ? (<p role="alert">Unable to load grievances. Please refresh.</p>) : filtered.length === 0 ? (
@@ -140,21 +142,21 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
                 <div className="review-case-student"><span className="review-case-avatar"><UserRound size={19}/></span><div><strong>{g.studentName}</strong><small>{g.studentId} · {g.batch}</small></div></div>
                 <span className="review-case-date"><CalendarDays size={15}/> {fmtDate(g.createdAt)}</span>
               </div>
-              {counsellor && g.status === "Pending" && g.currentStage !== stage && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>Forwarded successfully · Under review</small></div></div>}
+              {singleCard && g.status === "Pending" && g.currentStage !== stage && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>{coordinator ? "Pending review at current stage" : "Forwarded successfully · Under review"}</small></div></div>}
               <div className="review-card-actions">
                 <button className="btn btn-ghost" onClick={e => {e.stopPropagation();setDecision(null);setSelected(g);}}>View Details</button>
                 {g.status === "Pending" && g.currentStage === stage && <>
                   {stage !== "hod" && <button className="btn review-forward" onClick={e => {e.stopPropagation();setDecision("approved");setSelected(g);}}>Forward <ArrowRight size={15}/></button>}
                   <button className="btn review-resolve" onClick={e => {e.stopPropagation();setDecision("resolved");setSelected(g);}}>Resolve <CheckCircle2 size={15}/></button>
                 </>}
-                {!counsellor && g.status === "Pending" && g.currentStage !== stage && <span>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage}</span>}
+                {!singleCard && g.status === "Pending" && g.currentStage !== stage && <span>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage}</span>}
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {!loading && !loadError && pageCount > 1 && <div className="review-pagination"><button className="btn btn-sm" disabled={currentPage===0} onClick={() => setPage(currentPage-1)}>Previous</button>{counsellor ? Array.from({length:pageCount},(_,i)=>i).filter(i=>i===0 || i===pageCount-1 || Math.abs(i-currentPage)<=1).map((i,j,a)=><span key={i} className="counsellor-page-item">{j>0 && i-a[j-1]>1 && <span>…</span>}<button className={`btn btn-sm ${i===currentPage?"counsellor-page-active":""}`} aria-current={i===currentPage?"page":undefined} onClick={()=>setPage(i)}>{i+1}</button></span>) : <span>Page {currentPage+1} of {pageCount}</span>}<button className="btn btn-sm" disabled={currentPage+1>=pageCount} onClick={() => setPage(currentPage+1)}>Next</button></div>}
+      {!loading && !loadError && pageCount > 1 && <div className="review-pagination"><button className="btn btn-sm" disabled={currentPage===0} onClick={() => setPage(currentPage-1)}>Previous</button>{singleCard ? Array.from({length:pageCount},(_,i)=>i).filter(i=>i===0 || i===pageCount-1 || Math.abs(i-currentPage)<=1).map((i,j,a)=><span key={i} className="counsellor-page-item">{j>0 && i-a[j-1]>1 && <span>…</span>}<button className={`btn btn-sm ${i===currentPage?"counsellor-page-active":""}`} aria-current={i===currentPage?"page":undefined} onClick={()=>setPage(i)}>{i+1}</button></span>) : <span>Page {currentPage+1} of {pageCount}</span>}<button className="btn btn-sm" disabled={currentPage+1>=pageCount} onClick={() => setPage(currentPage+1)}>Next</button></div>}
       </>}
       {selected && (
         <GrievanceDetailModal
