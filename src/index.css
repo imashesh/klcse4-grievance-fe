@@ -1850,3 +1850,27 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .student-home .student-view-details{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#285684;font-weight:650}
 .student-home .student-list-empty{font-size:13px;color:#64748b;padding:12px 0}
 @media(max-width:600px){.student-home .student-page-hero{padding:20px;gap:12px}.student-home .student-page-icon{width:44px;height:44px}.student-home .student-form-footer .btn{width:100%;justify-content:center}.student-home .student-view-details{margin-left:0}}
+
+/* Compact student grievance screens: preserve scrolling on small viewports. */
+.student-home.student-compact-page .student-page-hero{padding:15px 22px;margin-bottom:14px;gap:13px;border-radius:12px}
+.student-home.student-compact-page .student-page-icon{width:42px;height:42px;border-radius:10px}
+.student-home.student-compact-page .student-page-hero h2{font-size:23px;margin:2px 0 3px}
+.student-home.student-compact-page .student-premium-form{padding:16px 22px}
+.student-home.student-compact-page .student-premium-form .field{margin-bottom:12px}
+.student-home.student-compact-page .student-premium-form .field>label:first-child{margin-bottom:6px;gap:8px}
+.student-home.student-compact-page .student-field-number{width:23px;height:23px;border-radius:6px}
+.student-home.student-compact-page .student-premium-form select,.student-home.student-compact-page .student-premium-form textarea{padding:8px 12px}
+.student-home.student-compact-page .student-premium-form textarea{min-height:72px;height:84px}
+.student-home.student-compact-page .student-route-note{margin:0 0 12px;padding:7px 10px}
+.student-home.student-compact-page .student-premium-form .file-drop{min-height:44px;padding:9px}
+.student-home.student-compact-page .student-form-footer{padding-top:10px}
+.student-home.student-compact-page .student-form-footer .btn{padding:9px 15px}
+.student-home.student-compact-page .student-list-toolbar{margin-bottom:10px}
+.student-home.student-compact-page .student-premium-list{gap:8px}
+.student-home.student-compact-page .student-premium-list .g-card{padding:10px 15px}
+.student-home.student-compact-page .student-premium-list .g-card-top{margin-bottom:4px}
+.student-home.student-compact-page .student-premium-list .g-type{margin:3px 0;font-size:15px}
+.student-home.student-compact-page .student-premium-list .g-desc{margin:3px 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.student-home.student-compact-page .student-premium-list .g-meta{margin-top:5px;padding-top:5px;font-size:11px}
+.student-home .student-pagination{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px;color:#64748b;font-size:12px}
+@media(min-width:900px) and (max-height:850px){.student-home.student-compact-page{padding-top:12px;padding-bottom:12px}.student-home.student-compact-page .student-page-hero{padding:12px 18px}.student-home.student-compact-page .student-premium-form{padding:12px 18px}.student-home.student-compact-page .student-premium-form textarea{height:72px;min-height:72px}}
