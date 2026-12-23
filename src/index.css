@@ -2035,3 +2035,14 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 @media (min-width:721px) and (max-height:650px) {
  .reference-shell .dual-role-sidebar .reference-sidebar-link {padding-top:3px;padding-bottom:3px;min-height:28px;}
 }
+
+/* Approved 4868 sidebar: two visible role groups, compact child navigation. */
+.reference-shell .dual-role-sidebar .workspace-divider{height:1px;background:#e3eaf2;margin:5px 8px;flex-shrink:0}
+.reference-shell .dual-role-sidebar .workspace-heading{color:#15334b;border-radius:7px;font-weight:700}
+.reference-shell .dual-role-sidebar .workspace-heading.active{background:#e5edf8;color:#15334b}
+.reference-shell .dual-role-sidebar .workspace-child{color:#475569;font-weight:500;border-radius:6px}
+.reference-shell .dual-role-sidebar .workspace-child.active{background:#edf2f8;color:#15334b;font-weight:600}
+.reference-shell .dual-role-sidebar .workspace-child svg{flex-shrink:0;width:15px;height:15px}
+.reference-shell .dual-role-sidebar .workspace-heading svg{flex-shrink:0}
+.reference-shell .dual-role-sidebar .reference-sidebar-label{letter-spacing:.08em;color:#64748b}
+@media(min-width:721px){.reference-shell .dual-role-sidebar{width:260px;flex-basis:260px;padding:10px 9px;gap:1px}.reference-shell .dual-role-sidebar .workspace-heading{min-height:34px;padding:5px 9px}.reference-shell .dual-role-sidebar .workspace-child{min-height:30px;padding:4px 8px 4px 18px}}
