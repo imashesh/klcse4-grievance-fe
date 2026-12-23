@@ -103,19 +103,23 @@ function NewGrievanceForm({ user, onSubmitted }) {
 
 export default function StudentDashboard({ user, showToast, navigate, currentPath }) {
   // Derive tab from URL path so back/forward arrows work
-  const tab = currentPath === "/dashboard/new" ? "new" : "list";
+  const tab = currentPath === "/dashboard/new" ? "new" : currentPath === "/dashboard/grievances" ? "list" : "home";
   function setTab(t) {
-    navigate(t === "new" ? "/dashboard/new" : "/dashboard");
+    navigate(t === "new" ? "/dashboard/new" : t === "list" ? "/dashboard/grievances" : "/dashboard");
   }
   const [grievances, setGrievances] = useState([]);
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
     try {
       const data = await getMyGrievances(user.loginId);
       setGrievances(data);
     } catch (err) {
+      setLoadError(true);
       console.error("Failed to load grievances", err);
     } finally {
       setLoading(false);
@@ -132,12 +136,13 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
   };
 
   return (
-    <div className="container">
+    <div className="container student-home">
+      {tab === "home" && <>
       {/* Welcome Banner */}
       <div className="welcome-banner">
         <div className="welcome-banner-content">
-          <h1>Welcome, {user.name.split(" ")[0]}</h1>
-          <p>Track every grievance you've filed, stage by stage, from faculty mentor to HOD.</p>
+          <h1>Welcome, {user.name}</h1>
+          <p>Your personal workspace for submitting and tracking departmental grievances.</p>
           <div className="welcome-banner-meta">
             <span className="banner-pill">ID: {user.loginId}</span>
             <span className="banner-pill">Batch: {user.batch}</span>
@@ -151,26 +156,30 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
       <div className="stat-row">
         <div className="stat-card stat-card-accent-blue">
           <div className="stat-card-icon"><FileText size={18}/></div>
-          <div><div className="num">{stats.total}</div><div className="lbl">Total Filed</div></div>
+          <div><div className="num">{loading || loadError ? "—" : stats.total}</div><div className="lbl">Total Filed</div></div>
         </div>
         <div className="stat-card stat-card-accent-amber">
           <div className="stat-card-icon"><Clock size={18}/></div>
-          <div><div className="num">{stats.pending}</div><div className="lbl">In Progress</div></div>
+          <div><div className="num">{loading || loadError ? "—" : stats.pending}</div><div className="lbl">In Progress</div></div>
         </div>
         <div className="stat-card stat-card-accent-green">
           <div className="stat-card-icon"><CheckCircle2 size={18}/></div>
-          <div><div className="num">{stats.resolved}</div><div className="lbl">Resolved</div></div>
+          <div><div className="num">{loading || loadError ? "—" : stats.resolved}</div><div className="lbl">Resolved</div></div>
         </div>
         <div className="stat-card stat-card-accent-red">
           <div className="stat-card-icon"><XCircle size={18}/></div>
-          <div><div className="num">{stats.rejected}</div><div className="lbl">Rejected</div></div>
+          <div><div className="num">{loading || loadError ? "—" : stats.rejected}</div><div className="lbl">Rejected</div></div>
         </div>
       </div>
 
-      <div className="tabs">
-        <button className={`tab ${tab === "list" ? "active" : ""}`} onClick={() => setTab("list")}>My Grievances</button>
-        <button className={`tab ${tab === "new" ? "active" : ""}`} onClick={() => setTab("new")}>File New Grievance</button>
+      {loadError && <p role="alert">Unable to load grievance statistics. <button className="btn btn-sm" onClick={load}>Retry</button></p>}
+      <div className="student-section-heading"><h2>Your workspace</h2><p>Choose an option to get started.</p></div>
+      <div className="student-action-grid">
+        <button className="student-action" onClick={() => setTab("list")}><span className="student-action-icon"><FileText size={24}/></span><span><strong>My Grievances</strong><small>View your submissions, current status and review history.</small></span><ArrowRight size={20}/></button>
+        <button className="student-action" onClick={() => setTab("new")}><span className="student-action-icon student-action-gold"><Plus size={24}/></span><span><strong>File New Grievance</strong><small>Submit an issue to the department for review.</small></span><ArrowRight size={20}/></button>
       </div>
+      </>}
+      {tab !== "home" && <div className="student-section-heading"><h2>{tab === "list" ? "My Grievances" : "File New Grievance"}</h2><p>{tab === "list" ? "Your submitted grievances and their current status." : "Provide the details of your concern."}</p></div>}
 
       {tab === "new" && (
         <NewGrievanceForm user={user} onSubmitted={() => {
@@ -183,11 +192,13 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
       {tab === "list" && (
         loading ? (
           <div className="empty-state"><p>Loading…</p></div>
+        ) : loadError ? (
+          <div role="alert">Unable to load grievances. <button className="btn btn-sm" onClick={load}>Retry</button></div>
         ) : grievances.length === 0 ? (
           null
         ) : (
           <div className="g-list">
-            {grievances.sort((a,b) => b.createdAt - a.createdAt).map(g => (
+            {[...grievances].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).map(g => (
               <div className="g-card" key={g.id} onClick={() => setSelected(g)}>
                 <div className="g-card-top">
                   <span className="g-ref">{g.refNo}</span>
