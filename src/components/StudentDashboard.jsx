@@ -184,40 +184,7 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
         loading ? (
           <div className="empty-state"><p>Loading…</p></div>
         ) : grievances.length === 0 ? (
-          <div className="empty-state-rich">
-            <div className="empty-icon-wrap"><FileText size={36} /></div>
-            <h3>No grievances filed yet</h3>
-            <p>When you file a grievance it will appear here with its current stage and full history.</p>
-            <button className="btn btn-brass btn-sm" style={{marginTop:14}} onClick={() => setTab("new")}><Plus size={14}/> File Your First Grievance</button>
-
-            {/* How it works section */}
-            <div className="how-it-works">
-              <h4><HelpCircle size={15}/> How It Works</h4>
-              <div className="how-steps">
-                <div className="how-step">
-                  <div className="how-step-num">1</div>
-                  <div>
-                    <div className="how-step-title">File a Grievance</div>
-                    <div className="how-step-desc">Select a type and describe your issue</div>
-                  </div>
-                </div>
-                <div className="how-step">
-                  <div className="how-step-num">2</div>
-                  <div>
-                    <div className="how-step-title">Multi-Level Review</div>
-                    <div className="how-step-desc">Faculty → Coordinator → Deputy HOD → HOD</div>
-                  </div>
-                </div>
-                <div className="how-step">
-                  <div className="how-step-num">3</div>
-                  <div>
-                    <div className="how-step-title">Get Resolution</div>
-                    <div className="how-step-desc">Track progress in real time until resolved</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          null
         ) : (
           <div className="g-list">
             {grievances.sort((a,b) => b.createdAt - a.createdAt).map(g => (
