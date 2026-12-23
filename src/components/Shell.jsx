@@ -46,7 +46,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
       <div className="reference-workspace-layout">
         <aside className={`reference-sidebar ${reviewVisible ? "review-sidebar" : ""} ${showBoth ? "dual-role-sidebar" : ""}`} aria-label="Portal navigation">
           <div className="reference-sidebar-brand"><img src="/kl_logo.svg" alt="KL"/><div><strong>KL CSE-4</strong><small>GRIEVANCE PORTAL</small></div></div>
-          <div className="reference-sidebar-label">{reviewVisible ? ({faculty:"COUNSELLOR WORKSPACE",coordinator:"YEAR COORDINATOR WORKSPACE",deputy_hod:"DEPUTY HOD WORKSPACE",hod:"HOD WORKSPACE"})[showBoth ? "deputy_hod" : currentUser.role] : "WORKSPACE"}</div>
+          <div className="reference-sidebar-label">{showBoth ? "WORKSPACE" : reviewVisible ? ({faculty:"COUNSELLOR WORKSPACE",coordinator:"YEAR COORDINATOR WORKSPACE",deputy_hod:"DEPUTY HOD WORKSPACE",hod:"HOD WORKSPACE"})[showBoth ? "deputy_hod" : currentUser.role] : "WORKSPACE"}</div>
           {currentUser.role === "student" ? <>
             {[
               {path:"/dashboard", label:"Dashboard", Icon:LayoutDashboard},
@@ -59,6 +59,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
             {[[ "overview","Dashboard",LayoutDashboard],["register","All Grievances",Inbox],["downloads","Download Grievances",FileText],["delete","Delete Grievances",Trash2],["users","User Management",UserRound],["audit","Deletion Audit History",ClipboardList]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link workspace-child ${adminVisible && adminView === view ? "active" : ""}`} onClick={() => {setWorkspace("admin");navigate(view === "overview" ? "/dashboard" : `/dashboard/${view}`);}}><Icon size={17}/>{label}</button>)}
           </>}
           {(reviewRole || hasDeputyAccess) && <>
+            {showBoth && <div className="workspace-divider" aria-hidden="true"/>}
             {showBoth && <button className={`reference-sidebar-link workspace-heading ${reviewVisible ? "active" : ""}`} onClick={() => {setWorkspace("deputy_hod");navigate("/dashboard");}}><LayoutDashboard size={17}/> Deputy HOD</button>}
             {[[ "home","Dashboard",LayoutDashboard],["scope","All Grievances",Inbox],["pending","Pending Action",Clock],["forwarded","Forwarded Grievances",ArrowRight],["resolved","Resolved Grievances",CheckCircle2]].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${showBoth ? "workspace-child" : ""} ${reviewVisible && reviewView === view ? "active" : ""}`} aria-current={reviewVisible && reviewView === view ? "page" : undefined} onClick={() => {if(showBoth)setWorkspace("deputy_hod");navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`);}}><Icon size={17}/>{label}</button>)}
           </>}
