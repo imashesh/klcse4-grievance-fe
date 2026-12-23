@@ -1796,3 +1796,24 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .reference-shell .topbar-sub{font-size:14px;line-height:1.4}
 }
 @media screen and (max-width:700px){.reference-sidebar-link{font-size:15px}.reference-shell .topbar-sub{font-size:13px}}
+
+/* Student workspace: consistent across all batches. */
+.student-home .welcome-banner { padding: clamp(24px,4vw,40px); border-radius: 16px; background: linear-gradient(115deg,#122b4b,#244b72); color:#fff; }
+.student-home .welcome-banner h1 { color:#fff; font-size:clamp(23px,3vw,32px); line-height:1.2; }
+.student-home .welcome-banner p { color:#dce7f5; }
+.student-home .stat-row { margin-top:24px; margin-bottom:32px; }
+.student-home .student-section-heading { margin: 22px 0 16px; }
+.student-home .student-section-heading h2 { font-size:22px; color:#173451; margin:0 0 5px; }
+.student-home .student-section-heading p { color:#64748b; margin:0; font-size:14px; }
+.student-home .student-action-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.student-home .student-action { display:flex; align-items:center; gap:16px; text-align:left; padding:24px; border:1px solid #dbe4ef; background:#fff; border-radius:14px; color:#173451; cursor:pointer; font:inherit; min-width:0; transition:box-shadow .18s,border-color .18s; }
+.student-home .student-action:hover { border-color:#8ba8c7; box-shadow:0 6px 20px #18345112; }
+.student-home .student-action:focus-visible { outline:3px solid #789bc3; outline-offset:3px; }
+.student-home .student-action > span:nth-child(2) { flex:1; min-width:0; }
+.student-home .student-action strong,.student-home .student-action small { display:block; }
+.student-home .student-action strong { font-size:16px; margin-bottom:6px; }
+.student-home .student-action small { color:#64748b; font-size:13px; line-height:1.5; }
+.student-home .student-action-icon { display:grid; place-items:center; width:48px; height:48px; flex-shrink:0; border-radius:12px; background:#e8f0fa; color:#285684; }
+.student-home .student-action-gold { background:#fbf1df; color:#92651e; }
+.student-home .student-action > svg { flex-shrink:0; }
+@media(max-width:800px) { .student-home .student-action-grid { grid-template-columns:1fr; } .student-home .student-action { padding:18px; } .student-home .welcome-banner { flex-wrap:wrap; } }
