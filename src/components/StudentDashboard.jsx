@@ -10,8 +10,10 @@ function fmtDate(ts) {
   return d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
+const STUDENT_GRIEVANCE_TYPES = GRIEVANCE_TYPES.filter(t => t.key !== "DSC");
+
 function NewGrievanceForm({ user, onSubmitted }) {
-  const [type, setType] = useState(GRIEVANCE_TYPES[0].key);
+  const [type, setType] = useState(STUDENT_GRIEVANCE_TYPES[0].key);
   const [description, setDescription] = useState("");
   const [attachment, setAttachment] = useState(null);
   const [fileError, setFileError] = useState("");
@@ -44,7 +46,7 @@ function NewGrievanceForm({ user, onSubmitted }) {
   async function submit() {
     if (!description.trim() || submitting) return;
     setSubmitting(true);
-    const meta = GRIEVANCE_TYPES.find(t => t.key === type);
+    const meta = STUDENT_GRIEVANCE_TYPES.find(t => t.key === type);
     try {
       await createGrievance({
         studentId: user.loginId,
@@ -66,7 +68,7 @@ function NewGrievanceForm({ user, onSubmitted }) {
     }
   }
 
-  const selectedMeta = GRIEVANCE_TYPES.find(t => t.key === type);
+  const selectedMeta = STUDENT_GRIEVANCE_TYPES.find(t => t.key === type);
 
   return (
     <div className="form-card" style={{maxWidth:"100%"}}>
@@ -74,7 +76,7 @@ function NewGrievanceForm({ user, onSubmitted }) {
       <div className="field">
         <label>Grievance Type</label>
         <select value={type} onChange={e => setType(e.target.value)}>
-          {GRIEVANCE_TYPES.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}
+          {STUDENT_GRIEVANCE_TYPES.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}
         </select>
       </div>
       <p style={{fontSize:12.5, color:"var(--slate)", marginTop:-8, marginBottom:16}}>
