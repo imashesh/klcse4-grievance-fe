@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LogOut, LayoutDashboard, ShieldCheck, UserRound, HelpCircle } from "lucide-react";
+import { LogOut, LayoutDashboard, ShieldCheck, UserRound, FileText, Plus } from "lucide-react";
 import { ROLE_LABELS } from "../constants";
 import StudentDashboard from "./StudentDashboard";
 import ApproverDashboard from "./ApproverDashboard";
@@ -42,7 +42,13 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
         <aside className="reference-sidebar" aria-label="Portal navigation">
           <div className="reference-sidebar-brand"><img src="/kl_logo.svg" alt="KL"/><div><strong>KL CSE-4</strong><small>GRIEVANCE PORTAL</small></div></div>
           <div className="reference-sidebar-label">WORKSPACE</div>
-          {showBoth ? <>
+          {currentUser.role === "student" ? <>
+            {[
+              {path:"/dashboard", label:"Dashboard", Icon:LayoutDashboard},
+              {path:"/dashboard/grievances", label:"My Grievances", Icon:FileText},
+              {path:"/dashboard/new", label:"File New Grievance", Icon:Plus}
+            ].map(({path,label,Icon}) => <button key={path} className={`reference-sidebar-link ${currentPath === path ? "active" : ""}`} aria-current={currentPath === path ? "page" : undefined} onClick={() => navigate(path)}><Icon size={17}/>{label}</button>)}
+          </> : showBoth ? <>
             <button className={`reference-sidebar-link ${workspace === "deputy_hod" ? "active" : ""}`} onClick={() => setWorkspace("deputy_hod")}><LayoutDashboard size={17}/> Deputy HOD</button>
             <button className={`reference-sidebar-link ${workspace === "admin" ? "active" : ""}`} onClick={() => setWorkspace("admin")}><ShieldCheck size={17}/> Administration</button>
           </> : <div className="reference-sidebar-link active"><LayoutDashboard size={17}/> {ROLE_LABELS[currentUser.role] || "Dashboard"}</div>}
