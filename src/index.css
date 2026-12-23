@@ -1817,3 +1817,36 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .student-home .student-action-gold { background:#fbf1df; color:#92651e; }
 .student-home .student-action > svg { flex-shrink:0; }
 @media(max-width:800px) { .student-home .student-action-grid { grid-template-columns:1fr; } .student-home .student-action { padding:18px; } .student-home .welcome-banner { flex-wrap:wrap; } }
+
+/* Premium student grievance pages */
+.student-home .student-page-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:28px 30px;margin:0 0 24px;border-radius:16px;background:linear-gradient(115deg,#122b4b,#28547a);color:#fff}
+.student-home .student-page-hero>div{flex:1;min-width:180px}
+.student-home .student-page-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:15px;background:#ffffff16;border:1px solid #ffffff28;color:#f3d28e}
+.student-home .student-page-kicker{font-size:10px;font-weight:750;letter-spacing:.14em;color:#f3d28e}
+.student-home .student-page-hero h2{font-size:clamp(23px,3vw,30px);color:#fff;margin:4px 0 6px;line-height:1.2}
+.student-home .student-page-hero p{font-size:13px;color:#dbe8f5;margin:0}
+.student-home .student-premium-form{padding:clamp(20px,3vw,34px);border:1px solid #dce5ef;border-radius:16px;background:#fff;box-shadow:0 8px 24px #17345108}
+.student-home .student-premium-form .field{margin-bottom:24px}
+.student-home .student-premium-form .field>label:first-child{display:flex;align-items:center;gap:10px;color:#173451;font-size:14px;font-weight:700;margin-bottom:12px}
+.student-home .student-field-number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e9f0fa;color:#285684;font-size:12px;font-weight:750}
+.student-home .student-premium-form select,.student-home .student-premium-form textarea{border:1px solid #cddae8;border-radius:10px;padding:13px 15px;background:#fbfcfe;width:100%;font:inherit;color:#183451}
+.student-home .student-premium-form textarea{min-height:150px;resize:vertical}
+.student-home .student-premium-form select:focus,.student-home .student-premium-form textarea:focus{outline:2px solid #8eadd0;outline-offset:2px}
+.student-home .student-route-note{background:#f1f5fa;border-left:3px solid #8aa7c6;border-radius:6px;padding:12px 14px;color:#47617c;font-size:12px;line-height:1.6;margin:-10px 0 24px}
+.student-home .student-premium-form .file-drop{display:flex;align-items:center;justify-content:center;gap:10px;min-height:88px;padding:18px;border:1px dashed #9bb3ce;border-radius:12px;background:#f5f8fc;color:#315c86;cursor:pointer}
+.student-home .student-form-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #e4eaf1;padding-top:20px}
+.student-home .student-form-footer>span{color:#64748b;font-size:12px}
+.student-home .student-form-footer .btn{padding:12px 20px;border-radius:9px}
+.student-home .student-submit-error{color:#a52b2b;margin-bottom:16px}
+.student-home .student-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.student-home .student-filter-group{display:flex;gap:6px;flex-wrap:wrap}
+.student-home .student-filter-group button{font:inherit;font-size:13px;font-weight:600;border:1px solid #dce5ef;border-radius:9px;padding:9px 12px;background:#fff;color:#475b73;cursor:pointer}
+.student-home .student-filter-group button.active{background:#19395c;color:#fff;border-color:#19395c}
+.student-home .student-filter-group button span{margin-left:5px;font-size:11px;opacity:.85}
+.student-home .student-premium-list .g-card{border:1px solid #dce5ef;border-radius:14px;padding:22px;box-shadow:0 3px 12px #17345106;transition:border-color .15s,box-shadow .15s}
+.student-home .student-premium-list .g-card:hover{border-color:#8ba8c7;box-shadow:0 5px 20px #17345112}
+.student-home .student-premium-list .g-card:focus-visible{outline:2px solid #789bc3;outline-offset:3px}
+.student-home .student-premium-list .g-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.student-home .student-view-details{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:#285684;font-weight:650}
+.student-home .student-list-empty{font-size:13px;color:#64748b;padding:12px 0}
+@media(max-width:600px){.student-home .student-page-hero{padding:20px;gap:12px}.student-home .student-page-icon{width:44px;height:44px}.student-home .student-form-footer .btn{width:100%;justify-content:center}.student-home .student-view-details{margin-left:0}}
