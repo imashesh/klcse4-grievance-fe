@@ -1988,5 +1988,5 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 
 /* Shared sign-in typography */
 .grv-login-form label,.login-form .field label{font-size:16px!important;font-weight:600;line-height:1.4}
-.grv-login-form input,.login-form input{font-size:16px!important}
+.grv-login-form input,.login-form input{font-size:18px!important}
 .grv-login-form button[type="submit"],.login-form button[type="submit"]{font-size:16px!important;font-weight:600}
