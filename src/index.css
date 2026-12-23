@@ -1970,3 +1970,18 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .approver-page .review-case-date{display:flex;align-items:center;gap:6px;font-size:12px;color:#64748b}
 .approver-page .review-case-card .review-card-actions{margin-top:0;padding-top:12px}
 .approver-page .review-case-card .review-card-actions .btn{font-weight:600;font-size:14px}
+
+/* Compact reviewer workspace, retaining readable text */
+.reference-sidebar.review-sidebar .reference-sidebar-link{padding:11px 12px;gap:9px;font-size:14px}
+.reference-sidebar.review-sidebar .reference-sidebar-label{font-size:10px;letter-spacing:.07em;line-height:1.5}
+.approver-page .review-case-card{padding:15px;gap:8px;border-radius:12px;border-top-width:3px}
+.approver-page .review-case-card .g-type{font-size:17px;line-height:1.3}
+.approver-page .review-case-card .g-desc{font-size:14px;line-height:1.45;min-height:40px}
+.approver-page .review-case-card .g-meta{padding:9px;gap:7px}
+.approver-page .review-case-avatar{width:30px;height:30px}
+.approver-page .review-case-student{gap:7px}
+.approver-page .review-case-card .review-card-actions{padding-top:9px;gap:6px;justify-content:flex-start}
+.approver-page .review-case-card .review-card-actions .btn{padding:7px 9px;font-size:13px;white-space:normal}
+.approver-page .review-case-category{padding:4px 7px}
+.approver-page .review-case-card .g-card-top{flex-wrap:wrap;gap:6px}
+@media(min-width:1250px){.approver-page .dashboard-grievance-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.approver-page .review-metrics{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
