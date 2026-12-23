@@ -87,3 +87,8 @@ export async function getUserStats() {
   const res = await api.get('/users/stats');
   return res.data;
 }
+
+export async function logout() {
+  const user = JSON.parse(localStorage.getItem("kl_grievance_user") || "null");
+  if (user?.accessToken) await api.post("/auth/logout", {}, {headers:{Authorization:`Bearer ${user.accessToken}`}});
+}
