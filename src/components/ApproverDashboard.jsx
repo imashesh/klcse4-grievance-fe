@@ -1,3 +1,4 @@
+import Pagination from "./Pagination";
 import GrievanceCard from "./GrievanceCard";
 import { useState, useEffect, useCallback } from "react";
 import { ClipboardList, Clock, CheckCircle2, Inbox, AlertTriangle, Trash2, LayoutDashboard, ArrowRight, RefreshCw, UserRound, CalendarDays, FileText } from "lucide-react";
@@ -131,7 +132,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
                 <button className="btn review-resolve" onClick={()=>{setDecision("resolved");setSelected(g);}}>Resolve <CheckCircle2 size={15}/></button>
               </>}
               {canPermanentlyDelete && ["resolved","rejected"].includes(String(g.status||"").toLowerCase()) && <button className="btn btn-ghost grievance-danger-action" onClick={()=>setDeletingGrievance(g)}><Trash2 size={16}/> Delete Grievance</button>}
-              {pageCount > 1 && <div className="premium-inline-pagination"><button className="btn btn-sm" disabled={currentPage===0} onClick={() => setPage(currentPage-1)}>Previous</button>{singleCard ? Array.from({length:pageCount},(_,i)=>i).filter(i=>i===0 || i===pageCount-1 || Math.abs(i-currentPage)<=1).map((i,j,a)=><span key={i} className="counsellor-page-item">{j>0 && i-a[j-1]>1 && <span>…</span>}<button className={`btn btn-sm ${i===currentPage?"counsellor-page-active":""}`} aria-current={i===currentPage?"page":undefined} onClick={()=>setPage(i)}>{i+1}</button></span>) : <span>Page {currentPage+1} of {pageCount}</span>}<button className="btn btn-sm" disabled={currentPage+1>=pageCount} onClick={() => setPage(currentPage+1)}>Next</button></div>}
+              {pageCount > 1 && <Pagination page={currentPage} count={pageCount} onChange={setPage}/>}
             </GrievanceCard>
           ))}
         </div>
