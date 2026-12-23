@@ -54,14 +54,14 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
   const acted = allGrievances.filter(g =>
     (g.history || []).some(h => String(h.actorId) === String(user.loginId))
   );
-  const forwarded = allGrievances.filter(g => (g.history || []).some(h => String(h.actorId) === String(user.loginId) && h.stage === stage && h.action === "approved"));
+  const forwarded = allGrievances.filter(g => (g.history || []).some(h => String(h.actorId) === String(user.loginId) && (h.stage === stage || (stage === "hod" && h.stage === "faculty")) && h.action === "approved"));
   const resolved = allGrievances.filter(g => g.status === "Resolved");
   const list = subtab === "forwarded" ? forwarded : subtab === "resolved" ? resolved : subtab === "pending" ? pending : subtab === "closed" ? closedGrievances : subtab === "scope" ? allGrievances : acted;
   const filtered = list.filter(g => [g.refNo,g.studentName,g.studentId,g.typeLabel,g.batch,g.status].some(v => String(v ?? "").toLowerCase().includes(search.trim().toLowerCase()))).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
   const counsellor = stage === "faculty";
   const coordinator = stage === "coordinator";
   const deputy = stage === "deputy_hod";
-  const singleCard = counsellor || coordinator || deputy;
+  const singleCard = counsellor || coordinator || deputy || stage === "hod";
   const pageSize = singleCard ? 1 : 6;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page,pageCount-1);
@@ -103,7 +103,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
       </div>
       {subtab === "home" && <>
         <div className="review-metrics">
-          {[["pending","Awaiting Your Action",pending.length,Clock,"amber","Cases currently awaiting your review"],["resolved","Resolved Grievances",resolved.length,CheckCircle2,"green","Resolved cases within your scope"],...(!singleCard ? [["scope","Total Grievances In Scope",allGrievances.length,Inbox,"blue","All grievances within your assigned scope"]] : []),...(stage !== "hod" ? [["forwarded","Forwarded Grievances",forwarded.length,ArrowRight,"blue",singleCard ? "Cases forwarded by you to next level" : "Cases forwarded by you"]] : [])].map(([v,label,count,Icon,color,desc]) => <button key={v} className={`review-metric review-${color}`} onClick={() => go(v)}><span className="review-metric-icon"><Icon size={24}/></span><strong>{metric(count)}</strong><b>{label}</b><small>{desc}</small><span className="review-metric-link">View grievances <ArrowRight size={16}/></span></button>)}
+          {[["pending","Awaiting Your Action",pending.length,Clock,"amber","Cases currently awaiting your review"],["resolved","Resolved Grievances",resolved.length,CheckCircle2,"green","Resolved cases within your scope"],...(!singleCard ? [["scope","Total Grievances In Scope",allGrievances.length,Inbox,"blue","All grievances within your assigned scope"]] : []),...(true ? [["forwarded","Forwarded Grievances",forwarded.length,ArrowRight,"blue",stage === "hod" ? "Cases forwarded by you as Counsellor" : singleCard ? "Cases forwarded by you to next level" : "Cases forwarded by you"]] : [])].map(([v,label,count,Icon,color,desc]) => <button key={v} className={`review-metric review-${color}`} onClick={() => go(v)}><span className="review-metric-icon"><Icon size={24}/></span><strong>{metric(count)}</strong><b>{label}</b><small>{desc}</small><span className="review-metric-link">View grievances <ArrowRight size={16}/></span></button>)}
         </div>
         {loadError && <p role="alert">Unable to load review statistics. Please refresh.</p>}
       </>}
@@ -143,7 +143,8 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
                 <div className="review-case-student"><span className="review-case-avatar"><UserRound size={19}/></span><div><strong>{g.studentName}</strong><small>{g.studentId} · {g.batch}</small></div></div>
                 <span className="review-case-date"><CalendarDays size={15}/> {fmtDate(g.createdAt)}</span>
               </div>
-              {singleCard && g.status === "Pending" && g.currentStage !== stage && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>{(coordinator || deputy) ? "Pending review at current stage" : "Forwarded successfully · Under review"}</small></div></div>}
+              {stage === "hod" && g.status === "Pending" && g.currentStage === "hod" && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Forwarded by Deputy HOD ({g.category})</strong><small>Awaiting your final decision as HOD</small></div></div>}
+              {singleCard && g.status === "Pending" && g.currentStage !== stage && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>{(coordinator || deputy || stage === "hod") ? "Pending review at current stage" : "Forwarded successfully · Under review"}</small></div></div>}
               <div className="review-card-actions">
                 <button className="btn btn-ghost" onClick={e => {e.stopPropagation();setDecision(null);setSelected(g);}}>View Details</button>
                 {g.status === "Pending" && g.currentStage === stage && <>
