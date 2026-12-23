@@ -54,7 +54,9 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
   const acted = allGrievances.filter(g =>
     (g.history || []).some(h => String(h.actorId) === String(user.loginId))
   );
-  const list = subtab === "pending" ? pending : subtab === "closed" ? closedGrievances : subtab === "scope" ? allGrievances : acted;
+  const forwarded = allGrievances.filter(g => (g.history || []).some(h => String(h.actorId) === String(user.loginId) && h.stage === stage && h.action === "approved"));
+  const resolved = allGrievances.filter(g => g.status === "Resolved");
+  const list = subtab === "forwarded" ? forwarded : subtab === "resolved" ? resolved : subtab === "pending" ? pending : subtab === "closed" ? closedGrievances : subtab === "scope" ? allGrievances : acted;
   const filtered = list.filter(g => [g.refNo,g.studentName,g.studentId,g.typeLabel,g.batch,g.status].some(v => String(v ?? "").toLowerCase().includes(search.trim().toLowerCase()))).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
   const pageCount = Math.max(1, Math.ceil(filtered.length / 6));
   const currentPage = Math.min(page,pageCount-1);
@@ -90,12 +92,12 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
     <div className="container dashboard-page approver-page">
       <div className="review-hero">
         <span className="review-hero-icon"><LayoutDashboard size={26}/></span>
-        <div><span className="review-kicker">GRIEVANCE REVIEW WORKSPACE</span><h1>{subtab === "home" ? `${STAGE_META[stage]?.label} Dashboard` : ({pending:"Pending Action",history:"Action History",scope:"All Grievances In Scope",closed:"Closed Grievances"})[subtab]}</h1><p>{user.name} · ID: {user.loginId}{user.batch ? ` · Batch: ${user.batch}` : ""}{stage === "faculty" ? " · Assigned students" : stage === "coordinator" ? " · Assigned batch" : " · All departmental grievances"}</p></div>
+        <div><span className="review-kicker">GRIEVANCE REVIEW WORKSPACE</span><h1>{subtab === "home" ? `${STAGE_META[stage]?.label} Dashboard` : ({pending:"Pending Action",history:"Action History",scope:"All Grievances",forwarded:"Forwarded Grievances",resolved:"Resolved Grievances",closed:"Closed Grievances"})[subtab]}</h1><p>{user.name} · ID: {user.loginId}{user.batch ? ` · Batch: ${user.batch}` : ""}{stage === "faculty" ? " · Assigned students" : stage === "coordinator" ? " · Assigned batch" : " · All departmental grievances"}</p></div>
         <button className="review-refresh" onClick={load} disabled={loading}><RefreshCw size={16}/> Refresh</button>
       </div>
       {subtab === "home" && <>
         <div className="review-metrics">
-          {[["pending","Awaiting Your Action",pending.length,Clock,"amber","Cases currently awaiting your review"],["history","Actioned By You",acted.length,CheckCircle2,"green","Cases with your recorded action"],["scope","Total Grievances In Scope",allGrievances.length,Inbox,"blue","All grievances within your assigned scope"]].map(([v,label,count,Icon,color,desc]) => <button key={v} className={`review-metric review-${color}`} onClick={() => go(v)}><span className="review-metric-icon"><Icon size={24}/></span><strong>{metric(count)}</strong><b>{label}</b><small>{desc}</small><span className="review-metric-link">View grievances <ArrowRight size={16}/></span></button>)}
+          {[["pending","Awaiting Your Action",pending.length,Clock,"amber","Cases currently awaiting your review"],["resolved","Resolved Grievances",resolved.length,CheckCircle2,"green","Resolved cases within your scope"],["scope","Total Grievances In Scope",allGrievances.length,Inbox,"blue","All grievances within your assigned scope"],...(stage !== "hod" ? [["forwarded","Forwarded Grievances",forwarded.length,ArrowRight,"blue","Cases forwarded by you"]] : [])].map(([v,label,count,Icon,color,desc]) => <button key={v} className={`review-metric review-${color}`} onClick={() => go(v)}><span className="review-metric-icon"><Icon size={24}/></span><strong>{metric(count)}</strong><b>{label}</b><small>{desc}</small><span className="review-metric-link">View grievances <ArrowRight size={16}/></span></button>)}
         </div>
         {loadError && <p role="alert">Unable to load review statistics. Please refresh.</p>}
       </>}
@@ -106,8 +108,8 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
       ) : loadError ? (<p role="alert">Unable to load grievances. Please refresh.</p>) : filtered.length === 0 ? (
         <div className="review-empty">
           <div className="empty-icon-wrap"><ClipboardList size={36} /></div>
-          <h3>{subtab === "pending" ? "Nothing pending" : subtab === "closed" ? "No resolved or rejected grievances" : "No actions taken yet"}</h3>
-          <p>{subtab === "pending" ? "You're all caught up. New grievances reaching your stage will appear here." : "Once you forward or resolve a grievance, it will be listed here for reference."}</p>
+          <h3>{subtab === "pending" ? "Nothing pending" : subtab === "closed" ? "No resolved or rejected grievances" : subtab === "forwarded" ? "No forwarded grievances" : subtab === "resolved" ? "No resolved grievances" : subtab === "scope" ? "No grievances in scope" : "No actions taken yet"}</h3>
+          <p>{subtab === "pending" ? "You're all caught up. New grievances reaching your stage will appear here." : "No matching records to display."}</p>
         </div>
       ) : (
         <div className="g-list dashboard-grievance-list">
