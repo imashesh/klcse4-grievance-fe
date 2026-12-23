@@ -115,6 +115,7 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [statusFilter, setStatusFilter] = useState("All");
+  const [page, setPage] = useState(0);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -139,8 +140,12 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
     rejected: grievances.filter(g => g.status === "Rejected").length,
   };
 
+  const filtered = grievances.filter(g => statusFilter === "All" || g.status === statusFilter).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const pageSize = 3;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, pageCount - 1);
   return (
-    <div className="container student-home">
+    <div className={`container student-home ${tab !== "home" ? "student-compact-page" : ""}`}>
       {tab === "home" && <>
       {/* Welcome Banner */}
       <div className="welcome-banner">
@@ -183,7 +188,7 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
       </div>
       </>}
       {tab !== "home" && <div className="student-page-hero"><span className="student-page-icon">{tab === "list" ? <FileText size={26}/> : <Plus size={26}/>}</span><div><span className="student-page-kicker">STUDENT WORKSPACE</span><h2>{tab === "list" ? "My Grievances" : "File New Grievance"}</h2><p>{tab === "list" ? "Your submitted grievances and their current status." : "Provide the details of your concern."}</p></div>{tab === "list" && <button className="btn btn-brass" onClick={() => setTab("new")}><Plus size={16}/> New Grievance</button>}</div>}
-      {tab === "list" && !loading && !loadError && <div className="student-list-toolbar"><div className="student-filter-group">{[["All",stats.total],["Pending",stats.pending],["Resolved",stats.resolved],["Rejected",stats.rejected]].map(([status,count]) => <button key={status} type="button" aria-pressed={statusFilter === status} className={statusFilter === status ? "active" : ""} onClick={() => setStatusFilter(status)}>{status === "Pending" ? "In Progress" : status} <span>{count}</span></button>)}</div><button className="btn btn-sm" onClick={load}>Refresh</button></div>}
+      {tab === "list" && !loading && !loadError && <div className="student-list-toolbar"><div className="student-filter-group">{[["All",stats.total],["Pending",stats.pending],["Resolved",stats.resolved],["Rejected",stats.rejected]].map(([status,count]) => <button key={status} type="button" aria-pressed={statusFilter === status} className={statusFilter === status ? "active" : ""} onClick={() => { setStatusFilter(status); setPage(0); }}>{status === "Pending" ? "In Progress" : status} <span>{count}</span></button>)}</div><button className="btn btn-sm" onClick={load}>Refresh</button></div>}
 
       {tab === "new" && (
         <NewGrievanceForm user={user} onSubmitted={() => {
@@ -202,7 +207,7 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
           <p className="student-list-empty">No grievances to display.</p>
         ) : (
           <div className="g-list student-premium-list">
-            {grievances.filter(g => statusFilter === "All" || g.status === statusFilter).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).map(g => (
+            {filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize).map(g => (
               <div className="g-card" key={g.id} role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(g); } }} onClick={() => setSelected(g)}>
                 <div className="g-card-top">
                   <span className="g-ref">{g.refNo}</span>
@@ -220,6 +225,7 @@ export default function StudentDashboard({ user, showToast, navigate, currentPat
         )
       )}
 
+      {tab === "list" && !loading && !loadError && pageCount > 1 && <div className="student-pagination"><button className="btn btn-sm" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</button><span>Page {currentPage + 1} of {pageCount}</span><button className="btn btn-sm" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</button></div>}
       {selected && <GrievanceDetailModal grievance={selected} onClose={() => setSelected(null)} actor={null} canReject={false} onAct={() => {}} />}
     </div>
   );
