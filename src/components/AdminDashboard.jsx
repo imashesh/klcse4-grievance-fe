@@ -551,7 +551,7 @@ export default function AdminDashboard({ user, showToast, tab = "overview", navi
           </div>
           <div className="section-label">Admin Controls</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:16,marginBottom:24}}>
-            {[["downloads","Download Grievances","Reports by batch, category and status"],["delete","Delete Grievances","Closed grievances only"],["users","User Management","Manage department accounts"],["audit","Deletion Audit History","Review permanent deletion records"]].map(([key,label,desc])=><button key={key} className="insight-card" style={{textAlign:"left",cursor:"pointer",padding:20}} onClick={()=>setTab(key)}><strong>{label}</strong><p>{desc}</p></button>)}
+            {[["downloads","Download Grievances","Reports by batch, category and status"],["delete","Delete Grievances","Closed grievances only"],["users","User Management","Manage department accounts"],["audit","Deletion Audit History","Review permanent deletion records"]].map(([key,label,desc])=><button key={key} className="insight-card" style={{textAlign:"left",cursor:"pointer",padding:20,background:({downloads:"#e2edf9",delete:"#fff2d9",users:"#e0f2e7",audit:"#ffffff"})[key],color:"#15334b",border:"1px solid #dce4ec",borderRadius:10}} onClick={()=>setTab(key)}><strong>{label}</strong><p>{desc}</p></button>)}
           </div>
           <div className="admin-insights-row">
             <div className="insight-card">
