@@ -489,12 +489,13 @@ function FullRegister({ adminLoginId, showToast, onChanged, closedOnly = false }
           {filtered.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(currentPage,currentPage+1).map(g => (
             <GrievanceCard key={g.id} g={g} administrative forwarded={g.status==="Pending" && (g.history||[]).some(h=>h.action==="approved")} onDetails={()=>setSelected(g)}>
               {closedOnly && ["Resolved","Rejected"].includes(g.status) && <button className="btn btn-ghost grievance-danger-action" onClick={()=>setDeletingGrievance(g)}><Trash2 size={15}/> Delete</button>}
+              {filtered.length>0 && <div className="premium-inline-pagination"><span>Showing {currentPage+1} of {filtered.length}</span><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button className="btn btn-sm" disabled={currentPage+1>=filtered.length} onClick={()=>setPage(currentPage+1)}>Next</button></div>}
             </GrievanceCard>
           ))}
         </div>
       )}
 
-      {filtered.length>0 && <div className="premium-register-pagination"><span>Showing {currentPage+1} of {filtered.length}</span><button className="btn btn-sm" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button className="btn btn-sm" disabled={currentPage+1>=filtered.length} onClick={()=>setPage(currentPage+1)}>Next</button></div>}
+
       {selected && <GrievanceDetailModal grievance={selected} onClose={() => setSelected(null)} actor={null} canReject={false} onAct={() => {}} />}
       {deletingGrievance && (
         <PermanentDeleteGrievanceModal key={deletingGrievance.id} grievance={deletingGrievance} adminLoginId={adminLoginId} showToast={showToast}
