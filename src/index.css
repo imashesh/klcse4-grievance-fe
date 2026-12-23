@@ -2046,3 +2046,6 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 .reference-shell .dual-role-sidebar .workspace-heading svg{flex-shrink:0}
 .reference-shell .dual-role-sidebar .reference-sidebar-label{letter-spacing:.08em;color:#64748b}
 @media(min-width:721px){.reference-shell .dual-role-sidebar{width:260px;flex-basis:260px;padding:10px 9px;gap:1px}.reference-shell .dual-role-sidebar .workspace-heading{min-height:34px;padding:5px 9px}.reference-shell .dual-role-sidebar .workspace-child{min-height:30px;padding:4px 8px 4px 18px}}
+
+/* Both role headings stay bold regardless of selected workspace. */
+.reference-shell .dual-role-sidebar .reference-sidebar-link.workspace-heading,.reference-shell .dual-role-sidebar .reference-sidebar-link.workspace-heading.active{font-weight:800!important;}
