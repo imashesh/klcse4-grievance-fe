@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LogOut, LayoutDashboard, ShieldCheck, UserRound, FileText, Plus, Clock, ClipboardList, Inbox, Trash2 } from "lucide-react";
+import { LogOut, LayoutDashboard, ShieldCheck, UserRound, FileText, Plus, Clock, ClipboardList, Inbox, Trash2, ArrowRight, CheckCircle2 } from "lucide-react";
 import { ROLE_LABELS } from "../constants";
 import StudentDashboard from "./StudentDashboard";
 import ApproverDashboard from "./ApproverDashboard";
@@ -17,7 +17,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
 
   const reviewRole = ["faculty","coordinator","deputy_hod","hod"].includes(currentUser.role) || hasDeputyAccess;
   const reviewVisible = reviewRole && (!showBoth || workspace === "deputy_hod");
-  const reviewView = ["/dashboard/pending","/dashboard/history","/dashboard/scope","/dashboard/closed"].includes(currentPath) ? currentPath.split("/").pop() : "home";
+  const reviewView = ["/dashboard/pending","/dashboard/history","/dashboard/scope","/dashboard/closed","/dashboard/forwarded","/dashboard/resolved"].includes(currentPath) ? currentPath.split("/").pop() : "home";
   return (
     <div className="shell reference-shell">
       <div className="topbar reference-topbar">
@@ -56,7 +56,7 @@ export default function Shell({ currentUser, onLogout, showToast, navigate, curr
             <button className={`reference-sidebar-link ${workspace === "admin" ? "active" : ""}`} onClick={() => setWorkspace("admin")}><ShieldCheck size={17}/> Administration</button>
           </> : reviewRole ? null : <div className="reference-sidebar-link active"><LayoutDashboard size={17}/> {ROLE_LABELS[currentUser.role] || "Dashboard"}</div>}
           {reviewVisible && <>
-            {[[ "home","Dashboard",LayoutDashboard],["pending","Pending Action",Clock],["history","Action History",ClipboardList],["scope","All In Scope",Inbox],...(isDualRole ? [["closed","Closed Grievances",Trash2]] : [])].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${reviewView === view ? "active" : ""}`} onClick={() => navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`)}><Icon size={17}/>{label}</button>)}
+            {[[ "home","Dashboard",LayoutDashboard],["scope","All Grievances",Inbox],["pending","Pending Action",Clock],...(currentUser.role !== "hod" ? [["forwarded","Forwarded Grievances",ArrowRight]] : []),["resolved","Resolved Grievances",CheckCircle2],...(isDualRole ? [["closed","Closed Grievances",Trash2]] : [])].map(([view,label,Icon]) => <button key={view} className={`reference-sidebar-link ${reviewView === view ? "active" : ""}`} aria-current={reviewView === view ? "page" : undefined} onClick={() => navigate(view === "home" ? "/dashboard" : `/dashboard/${view}`)}><Icon size={17}/>{label}</button>)}
           </>}
           {!reviewVisible && currentUser.role !== "student" && (
           <div className="reference-sidebar-profile"><span><UserRound size={18}/></span><div><strong>{currentUser.name}</strong><small>ID: {currentUser.loginId}</small></div><button type="button" onClick={onLogout} title="Sign out" aria-label="Sign out"><LogOut size={16}/></button></div>
