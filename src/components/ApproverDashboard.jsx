@@ -60,7 +60,8 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
   const filtered = list.filter(g => [g.refNo,g.studentName,g.studentId,g.typeLabel,g.batch,g.status].some(v => String(v ?? "").toLowerCase().includes(search.trim().toLowerCase()))).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
   const counsellor = stage === "faculty";
   const coordinator = stage === "coordinator";
-  const singleCard = counsellor || coordinator;
+  const deputy = stage === "deputy_hod";
+  const singleCard = counsellor || coordinator || deputy;
   const pageSize = singleCard ? 1 : 6;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page,pageCount-1);
@@ -142,7 +143,7 @@ export default function ApproverDashboard({ user, stage, canReject, showToast, c
                 <div className="review-case-student"><span className="review-case-avatar"><UserRound size={19}/></span><div><strong>{g.studentName}</strong><small>{g.studentId} · {g.batch}</small></div></div>
                 <span className="review-case-date"><CalendarDays size={15}/> {fmtDate(g.createdAt)}</span>
               </div>
-              {singleCard && g.status === "Pending" && g.currentStage !== stage && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>{coordinator ? "Pending review at current stage" : "Forwarded successfully · Under review"}</small></div></div>}
+              {singleCard && g.status === "Pending" && g.currentStage !== stage && <div className="counsellor-awaiting"><span className="counsellor-awaiting-icon"><Clock size={22}/></span><div><strong>Awaiting {STAGE_META[g.currentStage]?.label || g.currentStage} Response</strong><small>{(coordinator || deputy) ? "Pending review at current stage" : "Forwarded successfully · Under review"}</small></div></div>}
               <div className="review-card-actions">
                 <button className="btn btn-ghost" onClick={e => {e.stopPropagation();setDecision(null);setSelected(g);}}>View Details</button>
                 {g.status === "Pending" && g.currentStage === stage && <>
