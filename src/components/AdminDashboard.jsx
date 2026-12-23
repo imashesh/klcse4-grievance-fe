@@ -530,11 +530,11 @@ export default function AdminDashboard({ user, showToast, tab = "overview", navi
 
   return (
     <div className="container dashboard-page admin-page">
-      <div className="page-head dashboard-hero" style={{background:"#15334b"}}>
-        <div className="dashboard-eyebrow">GRIEVANCE MANAGEMENT / ADMIN</div>
-        <div className="dashboard-hero-content">
-          <h1>Admin Dashboard</h1>
-          <p>Department overview, account management and grievance records in one workspace.</p>
+      <div className="review-hero">
+        <span className="review-hero-icon"><ClipboardList size={26}/></span>
+        <div><span className="review-kicker">GRIEVANCE MANAGEMENT / ADMIN</span>
+          <h1>{({overview:"Admin Dashboard",register:"All Grievances",downloads:"Download Grievances",delete:"Delete Grievances",users:"User Management",audit:"Deletion Audit History"})[tab] || "Admin Dashboard"}</h1>
+          <p>{user.name} · ID: {user.loginId} · Department administration</p>
         </div>
       </div>
 
