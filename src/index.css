@@ -1994,3 +1994,28 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 
 /* Registration master typography: shared authenticated workspace */
 .reference-shell{font-size:16px}.reference-sidebar-link,.reference-sidebar.review-sidebar .reference-sidebar-link{font-size:16px!important}.reference-workspace-main :is(.welcome-banner,.dashboard-hero,.page-head) h1,.student-home .student-page-hero h2,.student-home.student-compact-page .student-page-hero h2,.approver-page .review-hero h1{font-size:24px!important}.reference-workspace-main :is(.welcome-banner,.dashboard-hero,.page-head) p,.student-home .student-page-hero p,.student-home.student-compact-page .student-page-hero p,.approver-page .review-hero p{font-size:16px!important}.dashboard-section-head h2,.student-home .student-section-heading h2{font-size:18px!important}.reference-workspace-main .stat-card .num,.approver-page .review-metric strong{font-size:24px!important}.reference-workspace-main .stat-card .lbl,.approver-page .review-metric b{font-size:15px!important}.reference-workspace-main :is(th,td){font-size:15px!important}.reference-workspace-main :is(input,select,textarea,button,.field label),.student-home.student-compact-page .student-premium-form :is(select,textarea),.student-home.student-compact-page .student-filter-group button{font-size:16px!important}.student-home.student-compact-page .student-premium-list .g-desc{font-size:16px}.approver-page .review-metric small,.approver-page .review-case-student small{font-size:14px}
+
+/* Counsellor workspace: one case per page, full-width review card */
+.approver-page.counsellor-review .dashboard-grievance-list{grid-template-columns:minmax(0,1fr);gap:16px}
+.approver-page.counsellor-review .review-case-card{padding:24px;gap:16px;border-radius:15px;border-top-width:4px}
+.approver-page.counsellor-review .review-case-card .g-ref{font-size:15px}
+.approver-page.counsellor-review .review-case-card .g-type{font-size:19px}
+.approver-page.counsellor-review .review-case-card .g-desc{font-size:16px;min-height:0}
+.approver-page.counsellor-review .review-case-card .g-meta{padding:14px;gap:12px}
+.approver-page.counsellor-review .review-card-actions{padding-top:14px;gap:10px;justify-content:flex-end}
+.approver-page.counsellor-review .review-card-actions .btn{padding:10px 15px}
+.approver-page.counsellor-review .review-card-actions .btn-ghost{margin-right:auto}
+.approver-page.counsellor-review .review-toolbar{flex-wrap:wrap}
+.approver-page.counsellor-review .review-toolbar input{flex:1 0 100%;width:100%}
+.approver-page.counsellor-review .review-toolbar span:last-child{margin-left:auto}
+.approver-page.counsellor-review .review-pagination{flex-wrap:wrap;gap:8px;margin-top:20px}
+.approver-page.counsellor-review .review-pagination .btn{border:1px solid #cbd5e1;background:white;color:#15334b;border-radius:8px;padding:8px 12px}
+.approver-page.counsellor-review .review-pagination .counsellor-page-active,.approver-page.counsellor-review .review-pagination>.btn:last-child:not(:disabled){background:#15334b;color:white;border-color:#15334b}
+.approver-page.counsellor-review .review-pagination .btn:disabled{opacity:.45;cursor:not-allowed}
+.counsellor-page-item{display:inline-flex;align-items:center;gap:8px}
+.counsellor-awaiting{display:flex;align-items:center;gap:12px;background:#edf3fc;border:1px solid #dce8fa;border-radius:12px;padding:14px;color:#285b9c}
+.counsellor-awaiting-icon{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:#dce8fa}
+.counsellor-awaiting strong,.counsellor-awaiting small{display:block}
+.counsellor-awaiting strong{font-size:16px;font-weight:650}
+.counsellor-awaiting small{font-size:14px;color:#64748b;margin-top:4px}
+@media(max-width:600px){.approver-page.counsellor-review .review-case-card{padding:16px}.approver-page.counsellor-review .review-pagination{gap:5px}}
