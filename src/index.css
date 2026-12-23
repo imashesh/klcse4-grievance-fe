@@ -1905,3 +1905,30 @@ textarea.wide:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(169
 
 /* Student dashboard identity line */
 .student-home:not(.student-compact-page) .student-page-hero p { font-size:16px; line-height:1.5; }
+
+/* Shared faculty, coordinator, deputy HOD and HOD workspace */
+.approver-page .review-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:24px 28px;margin-bottom:24px;border-radius:15px;background:linear-gradient(115deg,#122b4b,#28547a);color:#fff}
+.approver-page .review-hero>div{flex:1;min-width:180px}
+.approver-page .review-hero-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:13px;background:#ffffff18;color:#f3d28e}
+.approver-page .review-kicker{font-size:11px;letter-spacing:.12em;color:#f3d28e;font-weight:700}
+.approver-page .review-hero h1{font-size:28px;line-height:1.2;color:white;margin:4px 0 6px}
+.approver-page .review-hero p{font-size:16px;color:#e2ebf6;margin:0}
+.approver-page .review-refresh{display:flex;align-items:center;gap:8px;background:#ffffff15;border:1px solid #ffffff55;color:#fff;padding:10px 15px;border-radius:9px;cursor:pointer}
+.approver-page .review-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.approver-page .review-metric{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:24px;border:1px solid #dce5ef;border-radius:15px;background:#fff;color:#173451;font:inherit;cursor:pointer;min-width:0}
+.approver-page .review-metric:hover{box-shadow:0 6px 20px #17345115;border-color:#8ba8c7}
+.approver-page .review-metric-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#e8f0fa;color:#285684}
+.approver-page .review-amber .review-metric-icon{background:#fff2dc;color:#96631d}
+.approver-page .review-green .review-metric-icon{background:#e8f4eb;color:#26734d}
+.approver-page .review-metric strong{font-size:34px;line-height:1.1}
+.approver-page .review-metric b{font-size:17px}
+.approver-page .review-metric small{font-size:14px;color:#64748b;line-height:1.5}
+.approver-page .review-metric-link{display:flex;align-items:center;gap:8px;color:#285684;font-size:14px;margin-top:auto;padding-top:10px}
+.approver-page .review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.approver-page .review-toolbar input{flex:1;min-width:200px;max-width:560px;border:1px solid #cddae8;border-radius:9px;padding:12px 14px;background:#fff;color:#173451}
+.approver-page .review-toolbar span,.approver-page .review-pagination{font-size:14px;color:#64748b}
+.approver-page .dashboard-grievance-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.approver-page .dashboard-grievance-card{border:1px solid #dce5ef;border-radius:13px;padding:18px;min-width:0;overflow-wrap:anywhere}
+.approver-page .review-empty{padding:24px;border:1px solid #dce5ef;border-radius:12px;color:#64748b;background:#fff}
+.approver-page .review-pagination{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
+@media(max-width:950px){.approver-page .review-metrics,.approver-page .dashboard-grievance-list{grid-template-columns:1fr}.approver-page .review-hero{padding:20px}}
